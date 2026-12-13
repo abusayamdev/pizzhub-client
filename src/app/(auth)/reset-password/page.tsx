@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import { Loader2 } from "lucide-react";
 import { authClient } from "@/lib/auth-client";
+import { AuthCardHeader } from "@/components/shared/auth-card-header";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -103,8 +104,13 @@ function ResetPasswordForm() {
 
 export default function ResetPasswordPage() {
   return (
-    <div className="mx-auto w-full max-w-md">
-      <Card>
+    <div className="mx-auto w-full max-w-xl">
+      <AuthCardHeader
+        actionLabel="Sign In"
+        actionHref="/sign-in"
+        actionVariant="default"
+      />
+      <Card className="mt-4">
         <CardHeader className="text-center">
           <CardTitle className="font-heading text-2xl">
             Reset your password

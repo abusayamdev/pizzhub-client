@@ -18,6 +18,16 @@ export function SiteNavbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
 
+  // Auth pages use their own card header (elevated design) — hide the
+  // global navbar there so the page doesn't show two navbars.
+  if (
+    pathname === "/sign-in" ||
+    pathname === "/sign-up" ||
+    pathname === "/reset-password"
+  ) {
+    return null;
+  }
+
   const navLinkClass = (href: string) =>
     cn(
       "rounded-md px-3 py-2 text-sm font-medium transition-colors",

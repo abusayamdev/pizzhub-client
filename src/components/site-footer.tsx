@@ -1,4 +1,7 @@
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Mail, MapPin, Phone, Pizza } from "lucide-react";
 
 // Latest lucide-react removed brand icons, so socials are text pills.
@@ -16,6 +19,17 @@ const quickLinks = [
 ];
 
 export function SiteFooter() {
+  const pathname = usePathname();
+
+  // Auth pages end with the red wave design instead of the site footer.
+  if (
+    pathname === "/sign-in" ||
+    pathname === "/sign-up" ||
+    pathname === "/reset-password"
+  ) {
+    return null;
+  }
+
   return (
     <footer className="bg-foreground text-background">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
