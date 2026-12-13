@@ -6,20 +6,25 @@ import { UsersTable } from "./_components/users-table";
 export default async function AdminUsersPage({
   searchParams,
 }: {
-  searchParams: Promise<{ search?: string; role?: string }>;
+  searchParams: Promise<{ search?: string; role?: string; page?: string }>;
 }) {
   const params = await searchParams;
   const query = new URLSearchParams();
   if (params.search) query.set("search", params.search);
   if (params.role) query.set("role", params.role);
+  if (params.page) query.set("page", params.page);
 
   let users: ManagedUser[] = [];
   let loadError = "";
+  let totalPages = 1;
+  let currentPage = 1;
 
   try {
     const result = await getUsers(query.toString());
-    if (Array.isArray(result)) {
-      users = result;
+    if (result && Array.isArray(result.users)) {
+      users = result.users;
+      totalPages = result.totalPages || 1;
+      currentPage = result.page || 1;
     } else {
       loadError = "Could not load users. Please try again.";
     }
@@ -54,6 +59,8 @@ export default async function AdminUsersPage({
           initialRole={params.role ?? "all"}
           currentUserId={currentUserId}
           loadError={loadError}
+          totalPages={totalPages}
+          currentPage={currentPage}
         />
       </div>
     </div>

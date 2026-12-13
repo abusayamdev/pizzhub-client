@@ -3,7 +3,7 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Loader2, Search, Trash2 } from "lucide-react";
+import { ChevronLeft, ChevronRight, Loader2, Search, Trash2 } from "lucide-react";
 import { deleteUser, setUserBlocked } from "@/lib/api/user";
 import type { ManagedUser } from "@/lib/types/user";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -65,6 +65,8 @@ type UsersTableProps = {
   initialRole: string;
   currentUserId?: string;
   loadError?: string;
+  totalPages?: number;
+  currentPage?: number;
 };
 
 export function UsersTable({
@@ -73,6 +75,8 @@ export function UsersTable({
   initialRole,
   currentUserId,
   loadError = "",
+  totalPages = 1,
+  currentPage = 1,
 }: UsersTableProps) {
   const router = useRouter();
   const [searchInput, setSearchInput] = useState(initialSearch);
@@ -86,6 +90,14 @@ export function UsersTable({
     if (nextRole !== "all") params.set("role", nextRole);
     const qs = params.toString();
     router.push(`/dashboard/admin/users${qs ? `?${qs}` : ""}`);
+  }
+
+  function applyPage(page: number) {
+    const params = new URLSearchParams();
+    if (initialSearch.trim()) params.set("search", initialSearch.trim());
+    if (initialRole !== "all") params.set("role", initialRole);
+    params.set("page", String(page));
+    router.push(`/dashboard/admin/users?${params.toString()}`);
   }
 
   async function handleToggleBlock(user: ManagedUser) {
@@ -329,6 +341,47 @@ export function UsersTable({
           </TableBody>
         </Table>
       </div>
+
+      {totalPages > 1 && (
+        <div className="flex items-center justify-center gap-2 pt-2">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="h-9 rounded-lg px-3"
+            disabled={currentPage <= 1}
+            onClick={() => applyPage(currentPage - 1)}
+          >
+            <ChevronLeft className="size-4" />
+            Prev
+          </Button>
+
+          {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
+            <Button
+              key={page}
+              type="button"
+              size="sm"
+              variant={page === currentPage ? "default" : "outline"}
+              className="h-9 w-9 rounded-lg p-0"
+              onClick={() => applyPage(page)}
+            >
+              {page}
+            </Button>
+          ))}
+
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            className="h-9 rounded-lg px-3"
+            disabled={currentPage >= totalPages}
+            onClick={() => applyPage(currentPage + 1)}
+          >
+            Next
+            <ChevronRight className="size-4" />
+          </Button>
+        </div>
+      )}
     </div>
   );
 }
