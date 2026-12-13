@@ -2,21 +2,57 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
-import { Menu, Pizza, X } from "lucide-react";
+import { usePathname, useRouter } from "next/navigation";
+import {
+  ChevronDown,
+  LayoutDashboard,
+  LogOut,
+  Menu,
+  Pizza,
+  Settings,
+  X,
+} from "lucide-react";
+import { signOut, useSession } from "@/lib/auth-client";
 import { buttonVariants } from "@/components/ui/button";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { cn } from "@/lib/utils";
 
-// Step 1: logged-out navbar. Session-aware links (profile dropdown,
-// dashboard by role) come in Step 3 once auth exists.
 const publicLinks = [
   { label: "Home", href: "/" },
   { label: "Browse Menu", href: "/browse-menu" },
 ];
 
+function getInitials(name?: string | null) {
+  if (!name) return "?";
+  return name
+    .split(" ")
+    .map((part) => part[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+}
+
+function dashboardHrefForRole(role?: string | null) {
+  if (role === "vendor") return "/dashboard/vendor";
+  if (role === "admin") return "/dashboard/admin";
+  return "/dashboard/customer";
+}
+
 export function SiteNavbar() {
   const pathname = usePathname();
+  const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const { data: session, isPending } = useSession();
 
   // Auth pages use their own card header (elevated design) — hide the
   // global navbar there so the page doesn't show two navbars.
@@ -26,6 +62,16 @@ export function SiteNavbar() {
     pathname === "/reset-password"
   ) {
     return null;
+  }
+
+  const user = session?.user;
+  const role = user?.role as string | undefined;
+  const dashboardHref = dashboardHrefForRole(role);
+
+  async function handleLogout() {
+    await signOut();
+    router.push("/");
+    router.refresh();
   }
 
   const navLinkClass = (href: string) =>
@@ -60,16 +106,65 @@ export function SiteNavbar() {
           ))}
         </nav>
 
+        {/* Right side changes with auth state — this updates immediately
+            because useSession re-renders on sign-in/sign-out. */}
         <div className="hidden items-center gap-2 md:flex">
-          <Link
-            href="/sign-in"
-            className={cn(buttonVariants({ variant: "ghost" }))}
-          >
-            Sign In
-          </Link>
-          <Link href="/sign-up" className={cn(buttonVariants())}>
-            Sign Up
-          </Link>
+          {isPending ? (
+            <div className="h-9 w-40 animate-pulse rounded-md bg-muted" />
+          ) : user ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger className="flex items-center gap-2 rounded-full py-1 pl-1 pr-2 transition-colors hover:bg-muted">
+                <Avatar className="size-8">
+                  {user.image && (
+                    <AvatarImage src={user.image} alt={user.name ?? ""} />
+                  )}
+                  <AvatarFallback className="text-xs font-semibold">
+                    {getInitials(user.name)}
+                  </AvatarFallback>
+                </Avatar>
+                <span className="max-w-32 truncate text-sm font-medium">
+                  {user.name}
+                </span>
+                <ChevronDown className="size-4 text-muted-foreground" />
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="w-56">
+                <DropdownMenuGroup>
+                  <DropdownMenuLabel>
+                    <span className="block truncate">{user.name}</span>
+                    <span className="block truncate text-xs font-normal text-muted-foreground">
+                      {user.email}
+                    </span>
+                  </DropdownMenuLabel>
+                </DropdownMenuGroup>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={() => router.push(dashboardHref)}>
+                  <LayoutDashboard className="size-4" />
+                  Dashboard
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => router.push("/profile-settings")}>
+                  <Settings className="size-4" />
+                  Profile Settings
+                </DropdownMenuItem>
+                <DropdownMenuSeparator />
+                <DropdownMenuItem onClick={handleLogout}>
+                  <LogOut className="size-4" />
+                  Logout
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          ) : (
+            <>
+              <Link
+                href="/sign-in"
+                className={cn(buttonVariants({ variant: "ghost" }))}
+              >
+                Sign In
+              </Link>
+              <Link href="/sign-up" className={cn(buttonVariants())}>
+                Sign Up
+              </Link>
+            </>
+          )}
         </div>
 
         <button
@@ -95,22 +190,73 @@ export function SiteNavbar() {
                 {link.label}
               </Link>
             ))}
-            <div className="mt-3 flex gap-2">
-              <Link
-                href="/sign-in"
-                onClick={() => setMobileOpen(false)}
-                className={cn(buttonVariants({ variant: "ghost" }), "flex-1")}
-              >
-                Sign In
-              </Link>
-              <Link
-                href="/sign-up"
-                onClick={() => setMobileOpen(false)}
-                className={cn(buttonVariants(), "flex-1")}
-              >
-                Sign Up
-              </Link>
-            </div>
+
+            {!isPending && user && (
+              <div className="mt-3 space-y-2 border-t border-border pt-3">
+                <div className="flex items-center gap-2 px-1">
+                  <Avatar className="size-8">
+                    {user.image && (
+                      <AvatarImage src={user.image} alt={user.name ?? ""} />
+                    )}
+                    <AvatarFallback className="text-xs font-semibold">
+                      {getInitials(user.name)}
+                    </AvatarFallback>
+                  </Avatar>
+                  <div className="min-w-0">
+                    <p className="truncate text-sm font-medium">{user.name}</p>
+                    <p className="truncate text-xs text-muted-foreground">
+                      {user.email}
+                    </p>
+                  </div>
+                </div>
+                <Link
+                  href={dashboardHref}
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(buttonVariants({ variant: "outline" }), "w-full justify-start")}
+                >
+                  <LayoutDashboard className="size-4" />
+                  Dashboard
+                </Link>
+                <Link
+                  href="/profile-settings"
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(buttonVariants({ variant: "outline" }), "w-full justify-start")}
+                >
+                  <Settings className="size-4" />
+                  Profile Settings
+                </Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    setMobileOpen(false);
+                    handleLogout();
+                  }}
+                  className={cn(buttonVariants({ variant: "ghost" }), "w-full justify-start")}
+                >
+                  <LogOut className="size-4" />
+                  Logout
+                </button>
+              </div>
+            )}
+
+            {!isPending && !user && (
+              <div className="mt-3 flex gap-2">
+                <Link
+                  href="/sign-in"
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(buttonVariants({ variant: "ghost" }), "flex-1")}
+                >
+                  Sign In
+                </Link>
+                <Link
+                  href="/sign-up"
+                  onClick={() => setMobileOpen(false)}
+                  className={cn(buttonVariants(), "flex-1")}
+                >
+                  Sign Up
+                </Link>
+              </div>
+            )}
           </nav>
         </div>
       )}
