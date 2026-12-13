@@ -1,5 +1,8 @@
+import { Suspense } from "react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
 import { XCircle } from "lucide-react";
+import { getSession } from "@/lib/core/server";
 import { buttonVariants } from "@/components/ui/button";
 import {
   Card,
@@ -10,7 +13,12 @@ import {
 } from "@/components/ui/card";
 import { cn } from "@/lib/utils";
 
-export default function PaymentCancelPage() {
+async function PaymentCancelContent() {
+  const session = await getSession();
+  if (!session) {
+    redirect("/sign-in");
+  }
+
   return (
     <div className="mx-auto w-full max-w-md px-4 py-16 sm:px-6">
       <Card className="text-center">
@@ -43,5 +51,19 @@ export default function PaymentCancelPage() {
         </CardContent>
       </Card>
     </div>
+  );
+}
+
+export default function PaymentCancelPage() {
+  return (
+    <Suspense
+      fallback={
+        <p className="py-16 text-center text-muted-foreground">
+          Loading…
+        </p>
+      }
+    >
+      <PaymentCancelContent />
+    </Suspense>
   );
 }

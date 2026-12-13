@@ -6,7 +6,6 @@ import {
   Award,
   Rocket,
   ShieldCheck,
-  ShoppingCart,
   Store,
   Truck,
 } from "lucide-react";
@@ -97,8 +96,7 @@ export default function HomePage() {
                 "group h-12 rounded-xl bg-gradient-to-r from-red-700 to-red-500 px-7 text-base text-white shadow-lg shadow-red-950/40 hover:from-red-800 hover:to-red-600 hover:text-white"
               )}
             >
-              <ShoppingCart className="size-5" />
-              Order Now
+              Explore Pizza Menu
               <ArrowRight className="size-4 transition-transform group-hover:translate-x-0.5" />
             </Link>
 

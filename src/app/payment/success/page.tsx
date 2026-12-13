@@ -1,5 +1,7 @@
 import { Suspense } from "react";
 import Link from "next/link";
+import { redirect } from "next/navigation";
+import { getSession } from "@/lib/core/server";
 import { CheckCircle2 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -17,6 +19,11 @@ async function PaymentSuccessContent({
   searchParams: Promise<{ session_id?: string }>;
 }) {
   const { session_id: sessionId } = await searchParams;
+
+  const session = await getSession();
+  if (!session) {
+    redirect("/sign-in");
+  }
 
   return (
     <div className="mx-auto w-full max-w-md px-4 py-16 sm:px-6">

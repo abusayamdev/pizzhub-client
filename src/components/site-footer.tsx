@@ -9,7 +9,7 @@ import { Mail, MapPin, Phone, Pizza } from "lucide-react";
 const socialLinks = [
   { label: "Facebook", href: "https://facebook.com" },
   { label: "Instagram", href: "https://instagram.com" },
-  { label: "YouTube", href: "https://youtube.com" },
+  { label: "X", href: "https://x.com" },
 ];
 
 const quickLinks = [
