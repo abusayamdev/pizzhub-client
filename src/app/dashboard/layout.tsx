@@ -9,11 +9,7 @@ import {
 
 // Sidebar + top bar shell. Session is loaded here so the sidebar
 // can show links for the signed-in user's role.
-async function DashboardShell({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+async function DashboardShell({ children }: { children: React.ReactNode }) {
   const session = await getSession();
   const user = session?.user
     ? {

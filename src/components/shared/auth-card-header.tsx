@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Pizza } from "lucide-react";
+import Image from "next/image";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -19,8 +19,14 @@ export function AuthCardHeader({
   return (
     <div className="flex items-center justify-between px-2 pb-3 pt-1 sm:px-3">
       <Link href="/" className="flex items-center gap-2">
-        <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-          <Pizza className="size-5" />
+        <span className="relative block size-9 shrink-0 overflow-hidden rounded-lg bg-black">
+          <Image
+            src="/images/logo.png"
+            alt=""
+            fill
+            sizes="36px"
+            className="scale-[2.2] object-cover object-[50%_32%]"
+          />
         </span>
         <span className="font-heading text-xl font-bold tracking-tight">
           Pizza<span className="text-primary">Hub</span>

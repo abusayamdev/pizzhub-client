@@ -32,7 +32,7 @@ function SiteFooterInner() {
   }
 
   return (
-    <footer className="bg-foreground text-background">
+    <footer className="bg-[#1d120b] text-[#fff7ea]">
       <div className="mx-auto grid max-w-7xl gap-10 px-4 py-12 sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
         <div>
           <Link href="/" className="flex items-center gap-2">
@@ -43,7 +43,7 @@ function SiteFooterInner() {
               Pizza<span className="text-primary">Hub</span>
             </span>
           </Link>
-          <p className="mt-4 text-sm leading-relaxed text-background/70">
+          <p className="mt-4 text-sm leading-relaxed text-[#fff7ea]/70">
             Discover local pizza shops, browse their menus, and get hot &amp;
             fresh pizzas, sides and drinks delivered to your door.
           </p>
@@ -54,7 +54,7 @@ function SiteFooterInner() {
                 href={social.href}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border border-background/20 px-3 py-1.5 text-xs font-medium transition-colors hover:border-primary hover:bg-primary"
+                className="rounded-full border border-white/20 px-3 py-1.5 text-xs font-medium transition-colors hover:border-primary hover:bg-primary"
               >
                 {social.label}
               </a>
@@ -69,7 +69,7 @@ function SiteFooterInner() {
               <li key={link.href}>
                 <Link
                   href={link.href}
-                  className="text-background/70 transition-colors hover:text-background"
+                  className="text-[#fff7ea]/70 transition-colors hover:text-white"
                 >
                   {link.label}
                 </Link>
@@ -80,7 +80,7 @@ function SiteFooterInner() {
 
         <div>
           <h3 className="font-heading text-base font-semibold">Contact Us</h3>
-          <ul className="mt-4 space-y-3 text-sm text-background/70">
+          <ul className="mt-4 space-y-3 text-sm text-[#fff7ea]/70">
             <li className="flex items-start gap-2.5">
               <MapPin className="mt-0.5 size-4 shrink-0 text-primary" />
               <span>House 12, Road 5, Dhanmondi, Dhaka 1205</span>
@@ -98,7 +98,7 @@ function SiteFooterInner() {
 
         <div>
           <h3 className="font-heading text-base font-semibold">Opening Hours</h3>
-          <ul className="mt-4 space-y-2.5 text-sm text-background/70">
+          <ul className="mt-4 space-y-2.5 text-sm text-[#fff7ea]/70">
             <li className="flex justify-between gap-4">
               <span>Sat – Thu</span>
               <span>11:00 AM – 11:00 PM</span>
@@ -111,8 +111,8 @@ function SiteFooterInner() {
         </div>
       </div>
 
-      <div className="border-t border-background/10">
-        <p className="mx-auto max-w-7xl px-4 py-5 text-center text-sm text-background/60 sm:px-6 lg:px-8">
+      <div className="border-t border-white/10">
+        <p className="mx-auto max-w-7xl px-4 py-5 text-center text-sm text-[#fff7ea]/60 sm:px-6 lg:px-8">
           © 2026 PizzaHub. All rights reserved.
         </p>
       </div>

@@ -33,11 +33,11 @@ export function MenuItemForm({ mode, itemId, initial }: MenuItemFormProps) {
   const [category, setCategory] = useState(initial?.category ?? "");
   const [description, setDescription] = useState(initial?.description ?? "");
   const [price, setPrice] = useState(
-    initial?.price !== undefined ? String(initial.price) : ""
+    initial?.price !== undefined ? String(initial.price) : "",
   );
   const [location, setLocation] = useState(initial?.location ?? "");
   const [existingUrls, setExistingUrls] = useState<string[]>(
-    initial?.images ?? []
+    initial?.images ?? [],
   );
   const [newImages, setNewImages] = useState<NewImage[]>([]);
   const [error, setError] = useState("");
@@ -68,10 +68,14 @@ export function MenuItemForm({ mode, itemId, initial }: MenuItemFormProps) {
 
     const priceValue = Number(price);
     if (!itemName.trim()) return setError("Item name is required.");
+ 
     if (!category) return setError("Please select a category.");
+
     if (!description.trim()) return setError("Description is required.");
+
     if (!Number.isFinite(priceValue) || priceValue <= 0)
       return setError("Price must be greater than 0.");
+
     if (!location.trim()) return setError("Location is required.");
     if (existingUrls.length + newImages.length === 0)
       return setError("Please add at least one image.");
@@ -107,14 +111,13 @@ export function MenuItemForm({ mode, itemId, initial }: MenuItemFormProps) {
         toast.success(
           mode === "create"
             ? "Menu item added. It is now pending admin approval."
-            : "Menu item updated successfully!"
+            : "Menu item updated successfully!",
         );
         router.push("/dashboard/vendor/menu-items");
         router.refresh();
       } else {
         const message =
-          result?.message ||
-          "Could not save this item. Please try again.";
+          result?.message || "Could not save this item. Please try again.";
         setError(message);
         toast.error(message);
       }
