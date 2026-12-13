@@ -127,6 +127,8 @@ export default function SignInPage() {
             }
             description="Sign in to track your orders, manage your favorite restaurants, and enjoy a faster food experience."
             points={panelPoints}
+            imageSrc="/images/PizzaHub_Hero_Cheese_Pull_Pizza.jpg"
+            imageAlt="A slice of pizza being lifted with stretching melted cheese"
           />
         </div>
 

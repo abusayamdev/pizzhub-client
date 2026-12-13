@@ -70,8 +70,15 @@ function SignUpForm() {
   const [showPassword, setShowPassword] = useState(false);
   const [role, setRole] = useState<PublicRole>(initialRole);
   const [imageFile, setImageFile] = useState<File | null>(null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+
+  function handleImageChange(file: File | null) {
+    if (previewUrl) URL.revokeObjectURL(previewUrl);
+    setImageFile(file);
+    setPreviewUrl(file ? URL.createObjectURL(file) : null);
+  }
 
   async function handleSubmit(e: React.FormEvent) {
     e.preventDefault();
@@ -147,6 +154,9 @@ function SignUpForm() {
             }
             description="Create a Customer account to order from local pizzerias or join as a Vendor to publish your own menu and grow your business."
             points={panelPoints}
+            imageSrc="/images/PizzaHub_Pepperoni_Pizza.jpg"
+            imageAlt="A freshly baked pepperoni pizza with basil"
+            imageClassName="object-cover scale-[1.8]"
           />
         </div>
 
@@ -291,9 +301,19 @@ function SignUpForm() {
                 htmlFor="image"
                 className="flex cursor-pointer items-center gap-4 rounded-xl border border-dashed border-input bg-muted/40 px-4 py-3.5 transition-colors hover:border-primary/50"
               >
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
-                  <Upload className="size-4.5" />
-                </span>
+                {previewUrl ? (
+                  // Object URL preview of the just-picked file, so next/image can't optimize it.
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    src={previewUrl}
+                    alt="Profile photo preview"
+                    className="size-11 shrink-0 rounded-full object-cover ring-2 ring-primary/30"
+                  />
+                ) : (
+                  <span className="flex size-11 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+                    <Upload className="size-4.5" />
+                  </span>
+                )}
                 <span className="min-w-0 flex-1">
                   <span className="block truncate text-sm font-medium">
                     {imageFile ? imageFile.name : "Upload from computer or phone"}
@@ -311,7 +331,7 @@ function SignUpForm() {
                 type="file"
                 accept="image/*"
                 className="hidden"
-                onChange={(e) => setImageFile(e.target.files?.[0] ?? null)}
+                onChange={(e) => handleImageChange(e.target.files?.[0] ?? null)}
               />
             </div>
 
