@@ -27,7 +27,7 @@ export function AuthSidePanel({
   imageClassName = "object-cover",
 }: AuthSidePanelProps) {
   return (
-    <div className="relative flex h-full flex-col overflow-hidden rounded-3xl bg-gradient-to-br from-[#2d1e15] via-[#221610] to-[#160f0a] p-8 text-[#fff7ea] sm:p-10">
+    <div className="relative flex h-full flex-col overflow-hidden rounded-3xl bg-gradient-to-br from-[#2d1e15] via-[#221610] to-[#160f0a] p-6 text-[#fff7ea] sm:p-8">
       <Pizza
         className="pointer-events-none absolute -right-10 -top-10 size-44 rotate-12 text-white/5"
         strokeWidth={1}
@@ -38,7 +38,7 @@ export function AuthSidePanel({
         {badge}
       </span>
 
-      <h2 className="mt-6 font-heading text-3xl font-bold leading-tight lg:text-4xl">
+      <h2 className="mt-5 font-heading text-3xl font-bold leading-tight">
         {title}
       </h2>
       <p className="mt-3 text-sm leading-relaxed text-white/70">
@@ -47,7 +47,7 @@ export function AuthSidePanel({
 
       <div className="mt-auto">
         {imageSrc && (
-          <div className="relative mb-8 mt-8 hidden h-48 overflow-hidden rounded-2xl sm:block lg:h-56">
+          <div className="relative mb-5 mt-5 hidden h-32 overflow-hidden rounded-2xl sm:block lg:h-36">
             <Image
               src={imageSrc}
               alt={imageAlt}
@@ -57,7 +57,7 @@ export function AuthSidePanel({
             />
           </div>
         )}
-        <ul className="hidden space-y-3 sm:block">
+        <ul className="hidden space-y-2 sm:block">
           {points.map((point) => (
             <li
               key={point.text}

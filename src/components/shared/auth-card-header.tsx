@@ -17,7 +17,7 @@ export function AuthCardHeader({
   actionVariant = "outline",
 }: AuthCardHeaderProps) {
   return (
-    <div className="flex items-center justify-between px-2 pb-4 pt-1 sm:px-3">
+    <div className="flex items-center justify-between px-2 pb-3 pt-1 sm:px-3">
       <Link href="/" className="flex items-center gap-2">
         <span className="flex size-9 items-center justify-center rounded-lg bg-primary text-primary-foreground">
           <Pizza className="size-5" />

@@ -109,11 +109,11 @@ export default function SignInPage() {
 
   return (
     <div className="overflow-hidden rounded-[2rem] border border-border bg-card shadow-xl">
-      <div className="px-4 pt-4 sm:px-6 sm:pt-5">
+      <div className="px-3 pt-3 sm:px-5 sm:pt-4">
         <AuthCardHeader actionLabel="Sign Up" actionHref="/sign-up" />
       </div>
 
-      <div className="grid gap-4 p-4 pt-2 sm:p-6 sm:pt-2 md:grid-cols-5">
+      <div className="grid gap-4 p-3 pt-2 sm:p-5 sm:pt-2 md:grid-cols-5">
         <div className="md:col-span-2">
           <AuthSidePanel
             badge="Fresh From Local Ovens"
@@ -132,7 +132,7 @@ export default function SignInPage() {
           />
         </div>
 
-        <div className="p-4 sm:p-8 md:col-span-3">
+        <div className="p-4 sm:p-6 md:col-span-3">
           <h1 className="font-heading text-3xl font-bold">Welcome Back</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Sign in with your email and password or continue with Google.
@@ -141,20 +141,20 @@ export default function SignInPage() {
           <Button
             type="button"
             variant="outline"
-            className="mt-7 h-11 w-full rounded-xl"
+            className="mt-5 h-10 w-full rounded-xl"
             onClick={handleGoogle}
           >
             <GoogleIcon />
             Continue with Google
           </Button>
 
-          <div className="my-6 flex items-center gap-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+          <div className="my-4 flex items-center gap-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
             <span className="h-px flex-1 bg-border" />
             Or sign in with email
             <span className="h-px flex-1 bg-border" />
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
               <Label htmlFor="email" className="flex items-center gap-1.5">
                 <Mail className="size-3.5 text-orange-500" />
@@ -163,7 +163,7 @@ export default function SignInPage() {
               <Input
                 id="email"
                 type="email"
-                className="h-11 rounded-xl"
+                className="h-10 rounded-xl"
                 placeholder="Enter your email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
@@ -189,7 +189,7 @@ export default function SignInPage() {
                 <Input
                   id="password"
                   type={showPassword ? "text" : "password"}
-                  className="h-11 rounded-xl pr-11"
+                  className="h-10 rounded-xl pr-11"
                   placeholder="Enter your password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -219,7 +219,7 @@ export default function SignInPage() {
             <Button
               type="submit"
               disabled={loading}
-              className="group h-12 w-full rounded-xl bg-gradient-to-r from-red-800 to-red-600 text-base text-white hover:from-red-800 hover:to-red-600 hover:opacity-90"
+              className="group h-11 w-full rounded-xl bg-gradient-to-r from-red-800 to-red-600 text-base text-white hover:from-red-800 hover:to-red-600 hover:opacity-90"
             >
               {loading ? (
                 <Loader2 className="size-4 animate-spin" />
@@ -232,7 +232,7 @@ export default function SignInPage() {
             </Button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-muted-foreground">
+          <p className="mt-4 text-center text-sm text-muted-foreground">
             New to PizzaHub?{" "}
             <Link
               href="/sign-up"

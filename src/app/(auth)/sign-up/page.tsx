@@ -132,7 +132,7 @@ function SignUpForm() {
 
   return (
     <div className="overflow-hidden rounded-[2rem] border border-border bg-card shadow-xl">
-      <div className="px-4 pt-4 sm:px-6 sm:pt-5">
+      <div className="px-3 pt-3 sm:px-5 sm:pt-4">
         <AuthCardHeader
           actionLabel="Sign In"
           actionHref="/sign-in"
@@ -140,7 +140,7 @@ function SignUpForm() {
         />
       </div>
 
-      <div className="grid gap-4 p-4 pt-2 sm:p-6 sm:pt-2 md:grid-cols-5">
+      <div className="grid gap-4 p-3 pt-2 sm:p-5 sm:pt-2 md:grid-cols-5">
         <div className="md:col-span-2">
           <AuthSidePanel
             badge="Customers & Local Kitchens"
@@ -160,7 +160,7 @@ function SignUpForm() {
           />
         </div>
 
-        <div className="p-4 sm:p-8 md:col-span-3">
+        <div className="p-4 sm:p-6 md:col-span-3">
           <h1 className="font-heading text-3xl font-bold">Create Your Account</h1>
           <p className="mt-2 text-sm text-muted-foreground">
             Choose your role and register with email or Google.
@@ -169,20 +169,20 @@ function SignUpForm() {
           <Button
             type="button"
             variant="outline"
-            className="mt-7 h-11 w-full rounded-xl"
+            className="mt-5 h-10 w-full rounded-xl"
             onClick={handleGoogle}
           >
             <GoogleIcon />
             Sign Up with Google
           </Button>
 
-          <div className="my-6 flex items-center gap-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+          <div className="my-4 flex items-center gap-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
             <span className="h-px flex-1 bg-border" />
             Or register with email
             <span className="h-px flex-1 bg-border" />
           </div>
 
-          <form onSubmit={handleSubmit} className="space-y-5">
+          <form onSubmit={handleSubmit} className="space-y-4">
             <div className="space-y-2">
               <Label>Account Role</Label>
               <div className="grid grid-cols-2 gap-3">
@@ -231,35 +231,37 @@ function SignUpForm() {
               </div>
             </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="name" className="flex items-center gap-1.5">
-                <User className="size-3.5 text-orange-500" />
-                Full Name
-              </Label>
-              <Input
-                id="name"
-                className="h-11 rounded-xl"
-                placeholder="Enter your full name"
-                value={name}
-                onChange={(e) => setName(e.target.value)}
-                required
-              />
-            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              <div className="space-y-2">
+                <Label htmlFor="name" className="flex items-center gap-1.5">
+                  <User className="size-3.5 text-orange-500" />
+                  Full Name
+                </Label>
+                <Input
+                  id="name"
+                  className="h-10 rounded-xl"
+                  placeholder="Enter your full name"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  required
+                />
+              </div>
 
-            <div className="space-y-2">
-              <Label htmlFor="email" className="flex items-center gap-1.5">
-                <Mail className="size-3.5 text-orange-500" />
-                Email Address
-              </Label>
-              <Input
-                id="email"
-                type="email"
-                className="h-11 rounded-xl"
-                placeholder="Enter your email address"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-              />
+              <div className="space-y-2">
+                <Label htmlFor="email" className="flex items-center gap-1.5">
+                  <Mail className="size-3.5 text-orange-500" />
+                  Email Address
+                </Label>
+                <Input
+                  id="email"
+                  type="email"
+                  className="h-10 rounded-xl"
+                  placeholder="Enter your email address"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  required
+                />
+              </div>
             </div>
 
             <div className="space-y-2">
@@ -271,7 +273,7 @@ function SignUpForm() {
                 <Input
                   id="password"
                   type={showPassword ? "text" : "password"}
-                  className="h-11 rounded-xl pr-11"
+                  className="h-10 rounded-xl pr-11"
                   placeholder="Create a strong password"
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
@@ -299,7 +301,7 @@ function SignUpForm() {
               <Label htmlFor="image">Profile Photo (Optional)</Label>
               <label
                 htmlFor="image"
-                className="flex cursor-pointer items-center gap-4 rounded-xl border border-dashed border-input bg-muted/40 px-4 py-3.5 transition-colors hover:border-primary/50"
+                className="flex cursor-pointer items-center gap-4 rounded-xl border border-dashed border-input bg-muted/40 px-4 py-3 transition-colors hover:border-primary/50"
               >
                 {previewUrl ? (
                   // Object URL preview of the just-picked file, so next/image can't optimize it.
@@ -344,7 +346,7 @@ function SignUpForm() {
             <Button
               type="submit"
               disabled={loading}
-              className="group h-12 w-full rounded-xl bg-gradient-to-r from-red-800 to-red-600 text-base text-white hover:from-red-800 hover:to-red-600 hover:opacity-90"
+              className="group h-11 w-full rounded-xl bg-gradient-to-r from-red-800 to-red-600 text-base text-white hover:from-red-800 hover:to-red-600 hover:opacity-90"
             >
               {loading ? (
                 <Loader2 className="size-4 animate-spin" />
@@ -357,7 +359,7 @@ function SignUpForm() {
             </Button>
           </form>
 
-          <p className="mt-6 text-center text-sm text-muted-foreground">
+          <p className="mt-4 text-center text-sm text-muted-foreground">
             Already have an account?{" "}
             <Link
               href="/sign-in"
