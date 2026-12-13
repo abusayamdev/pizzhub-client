@@ -3,8 +3,8 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Loader2, Search } from "lucide-react";
-import { setUserBlocked } from "@/lib/api/user";
+import { Loader2, Search, Trash2 } from "lucide-react";
+import { deleteUser, setUserBlocked } from "@/lib/api/user";
 import type { ManagedUser } from "@/lib/types/user";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -17,6 +17,17 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 import {
   Table,
   TableBody,
@@ -67,6 +78,7 @@ export function UsersTable({
   const [searchInput, setSearchInput] = useState(initialSearch);
   const [roleFilter, setRoleFilter] = useState(initialRole || "all");
   const [busyId, setBusyId] = useState<string | null>(null);
+  const [deletingId, setDeletingId] = useState<string | null>(null);
 
   function applyFilters(nextSearch: string, nextRole: string) {
     const params = new URLSearchParams();
@@ -95,6 +107,23 @@ export function UsersTable({
       toast.error("Something went wrong. Please try again.");
     } finally {
       setBusyId(null);
+    }
+  }
+
+  async function handleDeleteUser(user: ManagedUser) {
+    setDeletingId(user._id);
+    try {
+      const result = await deleteUser(user._id);
+      if (result?.deletedCount > 0) {
+        toast.success(`${user.name ?? "User"} has been deleted.`);
+        router.refresh();
+      } else {
+        toast.error(result?.message || "Could not delete this user.");
+      }
+    } catch {
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setDeletingId(null);
     }
   }
 
@@ -237,18 +266,60 @@ export function UsersTable({
                       {isOwnAccount ? (
                         <span className="text-xs text-muted-foreground">You</span>
                       ) : (
-                        <Button
-                          type="button"
-                          size="sm"
-                          variant={user.isBlocked ? "outline" : "destructive"}
-                          disabled={busyId === user._id}
-                          onClick={() => handleToggleBlock(user)}
-                        >
-                          {busyId === user._id && (
-                            <Loader2 className="size-3.5 animate-spin" />
-                          )}
-                          {user.isBlocked ? "Unblock" : "Block"}
-                        </Button>
+                        <div className="flex items-center justify-end gap-2">
+                          <Button
+                            type="button"
+                            size="sm"
+                            variant={user.isBlocked ? "outline" : "destructive"}
+                            disabled={busyId === user._id}
+                            onClick={() => handleToggleBlock(user)}
+                          >
+                            {busyId === user._id && (
+                              <Loader2 className="size-3.5 animate-spin" />
+                            )}
+                            {user.isBlocked ? "Unblock" : "Block"}
+                          </Button>
+
+                          <AlertDialog>
+                            <AlertDialogTrigger
+                              render={
+                                <Button
+                                  type="button"
+                                  size="sm"
+                                  variant="outline"
+                                  disabled={deletingId === user._id}
+                                  className="text-destructive hover:text-destructive"
+                                >
+                                  <Trash2 className="size-3.5" />
+                                  Delete
+                                </Button>
+                              }
+                            />
+                            <AlertDialogContent>
+                              <AlertDialogHeader>
+                                <AlertDialogTitle>
+                                  Delete this user?
+                                </AlertDialogTitle>
+                                <AlertDialogDescription>
+                                  {user.name} ({user.email}) will be
+                                  permanently removed and signed out. This
+                                  cannot be undone.
+                                </AlertDialogDescription>
+                              </AlertDialogHeader>
+                              <AlertDialogFooter>
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction
+                                  onClick={() => handleDeleteUser(user)}
+                                  className="bg-destructive text-white hover:bg-destructive/90"
+                                >
+                                  {deletingId === user._id
+                                    ? "Deleting…"
+                                    : "Delete"}
+                                </AlertDialogAction>
+                              </AlertDialogFooter>
+                            </AlertDialogContent>
+                          </AlertDialog>
+                        </div>
                       )}
                     </TableCell>
                   </TableRow>

@@ -24,6 +24,11 @@ export const getUsers = async (query = "") => {
   return res.json();
 };
 
+export const deleteUser = async (userId: string) => {
+  const res = await protectedMutation(`${BASE_URL}/users/${userId}`, "DELETE");
+  return res.json();
+};
+
 export const setUserBlocked = async (userId: string, isBlocked: boolean) => {
   const res = await protectedMutation(
     `${BASE_URL}/users/${userId}/block`,
