@@ -1,5 +1,6 @@
 "use client";
 
+import { Suspense } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Mail, MapPin, Phone, Pizza } from "lucide-react";
@@ -18,7 +19,7 @@ const quickLinks = [
   { label: "Sign Up", href: "/sign-up" },
 ];
 
-export function SiteFooter() {
+function SiteFooterInner() {
   const pathname = usePathname();
 
   // Auth pages end with the red wave design instead of the site footer.
@@ -116,5 +117,15 @@ export function SiteFooter() {
         </p>
       </div>
     </footer>
+  );
+}
+
+// usePathname only resolves at request time, so the inner footer
+// streams in inside a Suspense boundary.
+export function SiteFooter() {
+  return (
+    <Suspense fallback={null}>
+      <SiteFooterInner />
+    </Suspense>
   );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
@@ -48,7 +48,7 @@ function dashboardHrefForRole(role?: string | null) {
   return "/dashboard/customer";
 }
 
-export function SiteNavbar() {
+function SiteNavbarInner() {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -261,5 +261,15 @@ export function SiteNavbar() {
         </div>
       )}
     </header>
+  );
+}
+
+// Pathname and session only resolve at request time, so the inner
+// navbar streams in inside a Suspense boundary.
+export function SiteNavbar() {
+  return (
+    <Suspense fallback={<header className="h-16 border-b bg-background" />}>
+      <SiteNavbarInner />
+    </Suspense>
   );
 }
