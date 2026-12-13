@@ -22,6 +22,12 @@ export const auth = betterAuth({
         enabled: true,
         minPasswordLength: 6,
         maxPasswordLength: 128,
+        // No SMTP is configured yet, so the reset link is logged on the
+        // server (visible in the dev terminal). Wire a real email
+        // provider here before production.
+        sendResetPassword: async ({ user, url }) => {
+            console.log(`Password reset link for ${user.email}: ${url}`)
+        },
     },
 
     user: {

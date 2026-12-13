@@ -4,23 +4,25 @@ import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
-import { Loader2 } from "lucide-react";
+import { Eye, EyeOff, Loader2 } from "lucide-react";
 import { authClient, signIn } from "@/lib/auth-client";
+import { AuthSidePanel } from "@/components/shared/auth-side-panel";
+import { GoogleIcon } from "@/components/google-icon";
 import { Button } from "@/components/ui/button";
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardHeader,
-  CardTitle,
-} from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+
+const panelPoints = [
+  "Role-based Customer, Vendor & Admin access",
+  "Real-time order status & cancellation",
+  "Secured with Better Auth & Google OAuth",
+];
 
 export default function SignInPage() {
   const router = useRouter();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
@@ -68,34 +70,62 @@ export default function SignInPage() {
     await signIn.social({ provider: "google", callbackURL: "/dashboard" });
   }
 
+  async function handleForgotPassword() {
+    if (!email.includes("@")) {
+      toast.error("Enter your email address above first.");
+      return;
+    }
+    const result = await authClient.requestPasswordReset({
+      email: email.trim(),
+      redirectTo: `${window.location.origin}/reset-password`,
+    });
+    if (result.error) {
+      toast.error(result.error.message || "Could not send reset link.");
+      return;
+    }
+    toast.success("If an account exists, a password reset link was sent.");
+  }
+
   return (
-    <Card>
-      <CardHeader className="text-center">
-        <CardTitle className="font-heading text-2xl">Welcome back</CardTitle>
-        <CardDescription>Sign in to your PizzaHub account.</CardDescription>
-      </CardHeader>
-      <CardContent>
+    <div className="grid overflow-hidden rounded-3xl border border-border bg-card shadow-xl md:grid-cols-5">
+      <div className="md:col-span-2">
+        <AuthSidePanel
+          badge="Fresh From Local Ovens"
+          title="One Account, Every Slice"
+          description="Sign in to track your live delivery orders or manage your restaurant's menu and incoming tickets."
+          points={panelPoints}
+        />
+      </div>
+
+      <div className="p-6 sm:p-10 md:col-span-3">
+        <h1 className="font-heading text-3xl font-bold">Welcome Back</h1>
+        <p className="mt-2 text-sm text-muted-foreground">
+          Sign in with your email and password or continue with Google.
+        </p>
+
         <Button
           type="button"
           variant="outline"
-          className="w-full"
+          className="mt-7 h-11 w-full"
           onClick={handleGoogle}
         >
+          <GoogleIcon />
           Continue with Google
         </Button>
 
-        <div className="my-5 flex items-center gap-3 text-xs text-muted-foreground">
+        <div className="my-6 flex items-center gap-3 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
           <span className="h-px flex-1 bg-border" />
-          or sign in with email
+          Or with email
           <span className="h-px flex-1 bg-border" />
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-4">
+        <form onSubmit={handleSubmit} className="space-y-5">
           <div className="space-y-2">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email">Email Address</Label>
             <Input
               id="email"
               type="email"
+              className="h-11"
               placeholder="you@example.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -104,15 +134,39 @@ export default function SignInPage() {
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="password">Password</Label>
-            <Input
-              id="password"
-              type="password"
-              placeholder="Your password"
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-              required
-            />
+            <div className="flex items-center justify-between">
+              <Label htmlFor="password">Password</Label>
+              <button
+                type="button"
+                onClick={handleForgotPassword}
+                className="text-xs font-medium text-primary hover:underline"
+              >
+                Forgot password?
+              </button>
+            </div>
+            <div className="relative">
+              <Input
+                id="password"
+                type={showPassword ? "text" : "password"}
+                className="h-11 pr-11"
+                placeholder="Enter your password"
+                value={password}
+                onChange={(e) => setPassword(e.target.value)}
+                required
+              />
+              <button
+                type="button"
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                onClick={() => setShowPassword((show) => !show)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground hover:text-foreground"
+              >
+                {showPassword ? (
+                  <EyeOff className="size-4.5" />
+                ) : (
+                  <Eye className="size-4.5" />
+                )}
+              </button>
+            </div>
           </div>
 
           {error && (
@@ -121,19 +175,26 @@ export default function SignInPage() {
             </p>
           )}
 
-          <Button type="submit" className="w-full" disabled={loading}>
+          <Button
+            type="submit"
+            disabled={loading}
+            className="h-11 w-full bg-gradient-to-r from-red-800 to-red-600 text-white hover:from-red-800 hover:to-red-600 hover:opacity-90"
+          >
             {loading && <Loader2 className="size-4 animate-spin" />}
             Sign In
           </Button>
         </form>
 
-        <p className="mt-5 text-center text-sm text-muted-foreground">
-          Don&apos;t have an account?{" "}
-          <Link href="/sign-up" className="font-medium text-primary hover:underline">
-            Sign Up
+        <p className="mt-6 text-center text-sm text-muted-foreground">
+          New to PizzaHub?{" "}
+          <Link
+            href="/sign-up"
+            className="font-semibold text-primary hover:underline"
+          >
+            Create an account
           </Link>
         </p>
-      </CardContent>
-    </Card>
+      </div>
+    </div>
   );
 }
