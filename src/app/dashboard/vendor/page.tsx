@@ -17,6 +17,7 @@ import {
   StatusPieChart,
 } from "@/components/dashboard/status-charts";
 import { cn } from "@/lib/utils";
+import { UpgradeButton } from "@/app/dashboard/vendor/subscription/_components/upgrade-button";
 
 export default async function VendorOverviewPage() {
   let stats: VendorStats | null = null;
@@ -89,19 +90,21 @@ export default async function VendorOverviewPage() {
                   </p>
                 </div>
               </div>
-              <Link
-                href="/dashboard/vendor/subscription"
-                className={cn(
-                  buttonVariants({
-                    variant: stats.subscriptionPlan === "premium" ? "outline" : "default",
-                  }),
-                  "h-10 rounded-xl px-5"
-                )}
-              >
-                {stats.subscriptionPlan === "premium"
-                  ? "Manage Subscription"
-                  : "Upgrade to Premium"}
-              </Link>
+              {stats.subscriptionPlan === "premium" ? (
+                <Link
+                  href="/dashboard/vendor/subscription"
+                  className={cn(
+                    buttonVariants({ variant: "outline" }),
+                    "h-10 rounded-xl px-5"
+                  )}
+                >
+                  Manage Subscription
+                </Link>
+              ) : (
+                <div className="w-full shrink-0 sm:w-56">
+                  <UpgradeButton />
+                </div>
+              )}
             </CardContent>
           </Card>
 
