@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -11,6 +12,14 @@ import {
 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import { getFeaturedMenuItems } from "@/lib/api/menu";
+import type { MenuItem } from "@/lib/types/menu";
+import {
+  CategoriesSection,
+  FeaturedSection,
+  HowItWorksSection,
+  WhyChooseSection,
+} from "@/components/home/home-sections";
 
 const features = [
   { Icon: Truck, label: "Fast Delivery" },
@@ -18,8 +27,20 @@ const features = [
   { Icon: Award, label: "Premium Vendors" },
 ];
 
+async function FeaturedLoader() {
+  let featuredItems: MenuItem[] = [];
+  try {
+    const result = await getFeaturedMenuItems();
+    if (Array.isArray(result)) featuredItems = result;
+  } catch {
+    featuredItems = [];
+  }
+  return <FeaturedSection items={featuredItems} />;
+}
+
 export default function HomePage() {
   return (
+    <>
     <section className="relative overflow-hidden bg-[#170d07] text-white">
       <Image
         src="/images/PizzaHub_Hero_Cheese_Pull_Pizza.jpg"
@@ -110,5 +131,19 @@ export default function HomePage() {
         </div>
       </div>
     </section>
+
+    <Suspense
+      fallback={
+        <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8">
+          <p className="text-muted-foreground">Loading featured items…</p>
+        </section>
+      }
+    >
+      <FeaturedLoader />
+    </Suspense>
+    <CategoriesSection />
+    <WhyChooseSection />
+    <HowItWorksSection />
+    </>
   );
 }
