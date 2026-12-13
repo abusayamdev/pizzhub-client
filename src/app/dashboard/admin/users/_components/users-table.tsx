@@ -1,0 +1,263 @@
+"use client";
+
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { toast } from "sonner";
+import { Loader2, Search } from "lucide-react";
+import { setUserBlocked } from "@/lib/api/user";
+import type { ManagedUser } from "@/lib/types/user";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/components/ui/table";
+
+function getInitials(name?: string) {
+  if (!name) return "?";
+  return name
+    .split(" ")
+    .map((part) => part[0])
+    .filter(Boolean)
+    .slice(0, 2)
+    .join("")
+    .toUpperCase();
+}
+
+function formatDate(value?: string) {
+  if (!value) return "—";
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return "—";
+  return date.toLocaleDateString("en-US", {
+    month: "short",
+    day: "numeric",
+    year: "numeric",
+  });
+}
+
+type UsersTableProps = {
+  users: ManagedUser[];
+  initialSearch: string;
+  initialRole: string;
+  currentUserId?: string;
+  loadError?: string;
+};
+
+export function UsersTable({
+  users,
+  initialSearch,
+  initialRole,
+  currentUserId,
+  loadError = "",
+}: UsersTableProps) {
+  const router = useRouter();
+  const [searchInput, setSearchInput] = useState(initialSearch);
+  const [roleFilter, setRoleFilter] = useState(initialRole || "all");
+  const [busyId, setBusyId] = useState<string | null>(null);
+
+  function applyFilters(nextSearch: string, nextRole: string) {
+    const params = new URLSearchParams();
+    if (nextSearch.trim()) params.set("search", nextSearch.trim());
+    if (nextRole !== "all") params.set("role", nextRole);
+    const qs = params.toString();
+    router.push(`/dashboard/admin/users${qs ? `?${qs}` : ""}`);
+  }
+
+  async function handleToggleBlock(user: ManagedUser) {
+    const nextBlocked = !user.isBlocked;
+    setBusyId(user._id);
+    try {
+      const result = await setUserBlocked(user._id, nextBlocked);
+      if (result?.acknowledged) {
+        toast.success(
+          nextBlocked
+            ? `${user.name ?? "User"} has been blocked.`
+            : `${user.name ?? "User"} has been unblocked.`
+        );
+        router.refresh();
+      } else {
+        toast.error(result?.message || "Could not update this user.");
+      }
+    } catch {
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  return (
+    <div className="space-y-4">
+      <form
+        className="flex flex-col gap-2 sm:flex-row"
+        onSubmit={(e) => {
+          e.preventDefault();
+          applyFilters(searchInput, roleFilter);
+        }}
+      >
+        <div className="relative flex-1">
+          <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
+          <Input
+            placeholder="Search by name or email…"
+            className="h-10 rounded-xl pl-9"
+            value={searchInput}
+            onChange={(e) => setSearchInput(e.target.value)}
+          />
+        </div>
+        <Select
+          value={roleFilter}
+          onValueChange={(value) => {
+            if (!value) return;
+            setRoleFilter(value);
+            applyFilters(searchInput, value);
+          }}
+        >
+          <SelectTrigger className="h-10 w-full rounded-xl sm:w-44">
+            <SelectValue placeholder="All roles" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All roles</SelectItem>
+            <SelectItem value="customer">Customer</SelectItem>
+            <SelectItem value="vendor">Vendor</SelectItem>
+            <SelectItem value="admin">Admin</SelectItem>
+          </SelectContent>
+        </Select>
+        <Button type="submit" className="h-10 rounded-xl">
+          Search
+        </Button>
+      </form>
+
+      {loadError && (
+        <p className="rounded-md bg-destructive/10 px-3 py-2 text-sm text-destructive">
+          {loadError}
+        </p>
+      )}
+
+      <div className="overflow-x-auto rounded-xl border">
+        <Table>
+          <TableHeader>
+            <TableRow>
+              <TableHead>User</TableHead>
+              <TableHead>Role</TableHead>
+              <TableHead>Subscription</TableHead>
+              <TableHead>Joined</TableHead>
+              <TableHead>Status</TableHead>
+              <TableHead className="text-right">Action</TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            {users.length === 0 ? (
+              <TableRow>
+                <TableCell
+                  colSpan={6}
+                  className="py-10 text-center text-muted-foreground"
+                >
+                  No users found.
+                </TableCell>
+              </TableRow>
+            ) : (
+              users.map((user) => {
+                const isOwnAccount = user._id === currentUserId;
+                return (
+                  <TableRow key={user._id}>
+                    <TableCell>
+                      <div className="flex items-center gap-3">
+                        <Avatar className="size-9">
+                          {user.image && (
+                            <AvatarImage src={user.image} alt={user.name ?? ""} />
+                          )}
+                          <AvatarFallback className="text-xs font-semibold">
+                            {getInitials(user.name)}
+                          </AvatarFallback>
+                        </Avatar>
+                        <div className="min-w-0">
+                          <p className="truncate font-medium">{user.name}</p>
+                          <p className="truncate text-xs text-muted-foreground">
+                            {user.email}
+                          </p>
+                          {user.businessName && (
+                            <p className="truncate text-xs text-muted-foreground">
+                              {user.businessName}
+                            </p>
+                          )}
+                        </div>
+                      </div>
+                    </TableCell>
+                    <TableCell>
+                      <Badge
+                        variant={
+                          user.role === "admin"
+                            ? "default"
+                            : user.role === "vendor"
+                              ? "secondary"
+                              : "outline"
+                        }
+                        className="capitalize"
+                      >
+                        {user.role}
+                      </Badge>
+                    </TableCell>
+                    <TableCell>
+                      {user.role === "vendor" ? (
+                        <Badge
+                          variant={
+                            user.subscriptionPlan === "premium"
+                              ? "default"
+                              : "outline"
+                          }
+                          className="capitalize"
+                        >
+                          {user.subscriptionPlan ?? "free"}
+                        </Badge>
+                      ) : (
+                        <span className="text-muted-foreground">—</span>
+                      )}
+                    </TableCell>
+                    <TableCell className="whitespace-nowrap">
+                      {formatDate(user.createdAt)}
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant={user.isBlocked ? "destructive" : "secondary"}>
+                        {user.isBlocked ? "Blocked" : "Active"}
+                      </Badge>
+                    </TableCell>
+                    <TableCell className="text-right">
+                      {isOwnAccount ? (
+                        <span className="text-xs text-muted-foreground">You</span>
+                      ) : (
+                        <Button
+                          type="button"
+                          size="sm"
+                          variant={user.isBlocked ? "outline" : "destructive"}
+                          disabled={busyId === user._id}
+                          onClick={() => handleToggleBlock(user)}
+                        >
+                          {busyId === user._id && (
+                            <Loader2 className="size-3.5 animate-spin" />
+                          )}
+                          {user.isBlocked ? "Unblock" : "Block"}
+                        </Button>
+                      )}
+                    </TableCell>
+                  </TableRow>
+                );
+              })
+            )}
+          </TableBody>
+        </Table>
+      </div>
+    </div>
+  );
+}

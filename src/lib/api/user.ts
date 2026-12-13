@@ -1,5 +1,5 @@
 "use server";
-import { protectedMutation } from "@/lib/core/server";
+import { authFetch, protectedMutation } from "@/lib/core/server";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000";
@@ -15,6 +15,20 @@ export const updateUserProfile = async (data: ProfileUpdateData) => {
     `${BASE_URL}/users/profile`,
     "PATCH",
     data
+  );
+  return res.json();
+};
+
+export const getUsers = async (query = "") => {
+  const res = await authFetch(`${BASE_URL}/users?${query}`);
+  return res.json();
+};
+
+export const setUserBlocked = async (userId: string, isBlocked: boolean) => {
+  const res = await protectedMutation(
+    `${BASE_URL}/users/${userId}/block`,
+    "PATCH",
+    { isBlocked }
   );
   return res.json();
 };

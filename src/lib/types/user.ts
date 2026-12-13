@@ -6,3 +6,17 @@ export type UserRole = "vendor" | "customer" | "admin"
 export type PublicRole = "vendor" | "customer"
 
 export type SubscriptionPlan = "free" | "premium"
+
+// Shape of a user row returned by GET /users (admin panel).
+export type ManagedUser = {
+  _id: string;
+  name?: string;
+  email?: string;
+  image?: string | null;
+  role?: string;
+  businessName?: string;
+  subscriptionPlan?: string;
+  isBlocked?: boolean;
+  premium?: boolean;
+  createdAt?: string;
+};
