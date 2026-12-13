@@ -1,6 +1,10 @@
 "use server";
 import { authFetch, protectedMutation } from "@/lib/core/server";
-import type { MenuItemFormData, MenuItemStatus } from "@/lib/types/menu";
+import type {
+  MenuItem,
+  MenuItemFormData,
+  MenuItemStatus,
+} from "@/lib/types/menu";
 
 const BASE_URL =
   process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000";
