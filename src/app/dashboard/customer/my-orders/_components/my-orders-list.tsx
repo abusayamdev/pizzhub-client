@@ -5,12 +5,16 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import {
+  Ban,
+  Check,
   ChevronDown,
+  Clock,
   Loader2,
   MapPin,
   ShoppingBag,
   Store,
   UtensilsCrossed,
+  X,
 } from "lucide-react";
 import { setOrderStatus } from "@/lib/api/orders";
 import { formatDate } from "@/lib/formatters";
@@ -35,6 +39,26 @@ import {
 } from "@/components/ui/select";
 import { OrderStatusBadge } from "@/components/shared/order-status-badge";
 import { cn } from "@/lib/utils";
+
+// Second step of the timeline depends on where the order stands now.
+const timelineEnd: Record<Order["status"], { label: string; hint: string }> = {
+  pending: {
+    label: "Waiting for the vendor",
+    hint: "The vendor will accept or reject your order soon.",
+  },
+  accepted: {
+    label: "Accepted by the vendor",
+    hint: "Your food is being prepared.",
+  },
+  rejected: {
+    label: "Rejected by the vendor",
+    hint: "This order was turned down by the restaurant.",
+  },
+  cancelled: {
+    label: "Cancelled",
+    hint: "This order was cancelled before it was accepted.",
+  },
+};
 
 export function MyOrdersList({ orders }: { orders: Order[] }) {
   const router = useRouter();
@@ -233,6 +257,61 @@ export function MyOrdersList({ orders }: { orders: Order[] }) {
                           </p>
                         </div>
                       )}
+
+                      <div className="sm:col-span-2">
+                        <p className="font-medium">Order timeline</p>
+                        <ol className="mt-3">
+                          <li className="relative flex gap-3 pb-5">
+                            <span
+                              aria-hidden="true"
+                              className="absolute left-[11px] top-6 h-full w-px bg-border"
+                            />
+                            <span className="z-10 flex size-6 shrink-0 items-center justify-center rounded-full bg-green-600 text-white">
+                              <Check className="size-3.5" />
+                            </span>
+                            <span>
+                              <span className="block text-sm font-medium">
+                                Order placed
+                              </span>
+                              <span className="block text-xs text-muted-foreground">
+                                {formatDate(order.createdAt)}
+                              </span>
+                            </span>
+                          </li>
+                          <li className="flex gap-3">
+                            <span
+                              className={cn(
+                                "flex size-6 shrink-0 items-center justify-center rounded-full text-white",
+                                order.status === "pending" && "bg-amber-500",
+                                order.status === "accepted" && "bg-green-600",
+                                order.status === "rejected" && "bg-destructive",
+                                order.status === "cancelled" && "bg-stone-500"
+                              )}
+                            >
+                              {order.status === "pending" && (
+                                <Clock className="size-3.5" />
+                              )}
+                              {order.status === "accepted" && (
+                                <Check className="size-3.5" />
+                              )}
+                              {order.status === "rejected" && (
+                                <X className="size-3.5" />
+                              )}
+                              {order.status === "cancelled" && (
+                                <Ban className="size-3.5" />
+                              )}
+                            </span>
+                            <span>
+                              <span className="block text-sm font-medium">
+                                {timelineEnd[order.status].label}
+                              </span>
+                              <span className="block text-xs text-muted-foreground">
+                                {timelineEnd[order.status].hint}
+                              </span>
+                            </span>
+                          </li>
+                        </ol>
+                      </div>
                     </div>
                   )}
                 </div>

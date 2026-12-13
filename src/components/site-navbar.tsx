@@ -13,6 +13,7 @@ import {
   X,
 } from "lucide-react";
 import { signOut, useSession } from "@/lib/auth-client";
+import { ThemeToggle } from "@/components/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import {
@@ -109,6 +110,7 @@ function SiteNavbarInner() {
         {/* Right side changes with auth state — this updates immediately
             because useSession re-renders on sign-in/sign-out. */}
         <div className="hidden items-center gap-2 md:flex">
+          <ThemeToggle />
           {isPending ? (
             <div className="h-9 w-40 animate-pulse rounded-md bg-muted" />
           ) : user ? (
@@ -190,6 +192,11 @@ function SiteNavbarInner() {
                 {link.label}
               </Link>
             ))}
+
+            <div className="mt-3 flex items-center justify-between border-t border-border px-1 pt-3">
+              <span className="text-sm font-medium">Theme</span>
+              <ThemeToggle />
+            </div>
 
             {!isPending && user && (
               <div className="mt-3 space-y-2 border-t border-border pt-3">
