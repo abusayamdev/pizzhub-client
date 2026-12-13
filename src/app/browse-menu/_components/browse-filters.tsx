@@ -79,7 +79,11 @@ export function BrowseFilters({
         }}
       >
         <SelectTrigger className="h-10 w-full rounded-xl bg-card lg:w-52">
-          <SelectValue placeholder="All categories" />
+          <SelectValue>
+              {(value) =>
+                !value || value === "all" ? "All categories" : String(value)
+              }
+            </SelectValue>
         </SelectTrigger>
         <SelectContent>
           <SelectItem value="all">All categories</SelectItem>
@@ -100,7 +104,11 @@ export function BrowseFilters({
         }}
       >
         <SelectTrigger className="h-10 w-full rounded-xl bg-card lg:w-44">
-          <SelectValue placeholder="All locations" />
+          <SelectValue>
+              {(value) =>
+                !value || value === "all" ? "All locations" : String(value)
+              }
+            </SelectValue>
         </SelectTrigger>
         <SelectContent>
           <SelectItem value="all">All locations</SelectItem>
@@ -121,7 +129,15 @@ export function BrowseFilters({
         }}
       >
         <SelectTrigger className="h-10 w-full rounded-xl bg-card lg:w-48">
-          <SelectValue placeholder="Recommended" />
+          <SelectValue>
+              {(value) =>
+                !value || value === "default"
+                  ? "Recommended"
+                  : value === "price-asc"
+                    ? "Price: Low to High"
+                    : "Price: High to Low"
+              }
+            </SelectValue>
         </SelectTrigger>
         <SelectContent>
           <SelectItem value="default">Recommended</SelectItem>

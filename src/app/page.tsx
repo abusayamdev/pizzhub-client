@@ -61,7 +61,7 @@ export default function HomePage() {
             Order • Track • Deliver
           </span>
 
-          <h1 className="mt-6 font-heading text-5xl font-bold leading-[1.08] tracking-tight sm:text-6xl xl:text-7xl">
+          <h1 className="mt-6 font-heading text-4xl font-bold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl xl:text-7xl">
             Hot, Fresh &amp; Delicious
             <br />
             <span className="relative inline-block whitespace-nowrap bg-gradient-to-r from-red-500 to-orange-500 bg-clip-text text-transparent">

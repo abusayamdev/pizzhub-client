@@ -60,7 +60,7 @@ export default async function BrowseMenuPage({
       <p className="text-sm font-bold uppercase tracking-widest text-primary">
         Browse Menu
       </p>
-      <h1 className="mt-2 font-heading text-3xl font-bold tracking-tight sm:text-4xl">
+      <h1 className="mt-2 font-heading text-2xl font-bold tracking-tight sm:text-3xl lg:text-4xl">
         Explore Pizzas Near You
       </h1>
       <p className="mt-3 max-w-2xl text-muted-foreground">

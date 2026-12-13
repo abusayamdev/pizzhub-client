@@ -188,7 +188,7 @@ export function UsersTable({
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder="Search by name or email…"
-            className="h-10 rounded-xl pl-9"
+            className="h-10 rounded-xl bg-card pl-9"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
           />
@@ -201,8 +201,12 @@ export function UsersTable({
             applyFilters(searchInput, value);
           }}
         >
-          <SelectTrigger className="h-10 w-full rounded-xl sm:w-44">
-            <SelectValue placeholder="All roles" />
+          <SelectTrigger className="h-10 w-full rounded-xl bg-card capitalize sm:w-44">
+            <SelectValue>
+              {(value) =>
+                !value || value === "all" ? "All roles" : String(value)
+              }
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All roles</SelectItem>

@@ -149,7 +149,7 @@ export function AdminMenuItemsTable({
           <Search className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" />
           <Input
             placeholder="Search by item name…"
-            className="h-10 rounded-xl pl-9"
+            className="h-10 rounded-xl bg-card pl-9"
             value={searchInput}
             onChange={(e) => setSearchInput(e.target.value)}
           />
@@ -163,8 +163,12 @@ export function AdminMenuItemsTable({
             applyFilters(searchInput, value, categoryFilter);
           }}
         >
-          <SelectTrigger className="h-10 w-full rounded-xl lg:w-44">
-            <SelectValue placeholder="All statuses" />
+          <SelectTrigger className="h-10 w-full rounded-xl bg-card capitalize lg:w-44">
+            <SelectValue>
+              {(value) =>
+                !value || value === "all" ? "All statuses" : String(value)
+              }
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All statuses</SelectItem>
@@ -184,8 +188,12 @@ export function AdminMenuItemsTable({
             applyFilters(searchInput, statusFilter, value);
           }}
         >
-          <SelectTrigger className="h-10 w-full rounded-xl lg:w-52">
-            <SelectValue placeholder="All categories" />
+          <SelectTrigger className="h-10 w-full rounded-xl bg-card lg:w-52">
+            <SelectValue>
+              {(value) =>
+                !value || value === "all" ? "All categories" : String(value)
+              }
+            </SelectValue>
           </SelectTrigger>
           <SelectContent>
             <SelectItem value="all">All categories</SelectItem>

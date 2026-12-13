@@ -46,7 +46,7 @@ export default async function AdminUsersPage({
 
   return (
     <div>
-      <h1 className="font-heading text-3xl font-bold">Manage Users</h1>
+      <h1 className="font-heading text-2xl font-bold sm:text-3xl">Manage Users</h1>
       <p className="mt-2 text-sm text-muted-foreground">
         View all registered users, search or filter them, and block or
         unblock accounts.
