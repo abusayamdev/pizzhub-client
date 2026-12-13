@@ -1,6 +1,5 @@
-// Uploads one image file to ImgBB and returns its hosted URL.
-// Used for optional profile images now, and required menu item
-// images from Step 5 onwards. Returns null when no key is configured.
+// Uploads one image to ImgBB and returns the hosted URL.
+// Returns null if no API key is configured.
 export async function uploadImageToImgBB(file: File): Promise<string | null> {
     const apiKey = process.env.NEXT_PUBLIC_IMGBB_API_KEY
     if (!apiKey) return null

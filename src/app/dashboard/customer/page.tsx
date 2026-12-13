@@ -1,4 +1,3 @@
-// Placeholder overview — real stats cards arrive in Step 8.
 export default function CustomerOverviewPage() {
   return (
     <div>

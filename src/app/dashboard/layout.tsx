@@ -1,5 +1,4 @@
-// Shared dashboard shell. The sidebar arrives in the next task;
-// the nested role layouts below already guard access by role.
+// Shared layout for all dashboard routes.
 export default function DashboardLayout({
   children,
 }: {
