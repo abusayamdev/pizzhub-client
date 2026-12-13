@@ -24,6 +24,15 @@ export const getUsers = async (query = "") => {
   return res.json();
 };
 
+export const setUserRole = async (userId: string, role: string) => {
+  const res = await protectedMutation(
+    `${BASE_URL}/users/${userId}/role`,
+    "PATCH",
+    { role }
+  );
+  return res.json();
+};
+
 export const deleteUser = async (userId: string) => {
   const res = await protectedMutation(`${BASE_URL}/users/${userId}`, "DELETE");
   return res.json();

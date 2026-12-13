@@ -4,7 +4,7 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { ChevronLeft, ChevronRight, Loader2, Search, Trash2 } from "lucide-react";
-import { deleteUser, setUserBlocked } from "@/lib/api/user";
+import { deleteUser, setUserBlocked, setUserRole } from "@/lib/api/user";
 import type { ManagedUser } from "@/lib/types/user";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
@@ -83,6 +83,7 @@ export function UsersTable({
   const [roleFilter, setRoleFilter] = useState(initialRole || "all");
   const [busyId, setBusyId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
+  const [roleBusyId, setRoleBusyId] = useState<string | null>(null);
 
   function applyFilters(nextSearch: string, nextRole: string) {
     const params = new URLSearchParams();
@@ -119,6 +120,26 @@ export function UsersTable({
       toast.error("Something went wrong. Please try again.");
     } finally {
       setBusyId(null);
+    }
+  }
+
+  async function handleRoleChange(user: ManagedUser, nextRole: string) {
+    if (!nextRole || nextRole === user.role) return;
+    setRoleBusyId(user._id);
+    try {
+      const result = await setUserRole(user._id, nextRole);
+      if (result?.acknowledged) {
+        toast.success(
+          `${user.name ?? "User"} is now a ${nextRole}.`
+        );
+        router.refresh();
+      } else {
+        toast.error(result?.message || "Could not change this role.");
+      }
+    } catch {
+      toast.error("Something went wrong. Please try again.");
+    } finally {
+      setRoleBusyId(null);
     }
   }
 
@@ -237,18 +258,28 @@ export function UsersTable({
                       </div>
                     </TableCell>
                     <TableCell>
-                      <Badge
-                        variant={
-                          user.role === "admin"
-                            ? "default"
-                            : user.role === "vendor"
-                              ? "secondary"
-                              : "outline"
-                        }
-                        className="capitalize"
-                      >
-                        {user.role}
-                      </Badge>
+                      {isOwnAccount ? (
+                        <Badge variant="default" className="capitalize">
+                          {user.role}
+                        </Badge>
+                      ) : (
+                        <Select
+                          value={user.role ?? "customer"}
+                          disabled={roleBusyId === user._id}
+                          onValueChange={(value) => {
+                            if (value) handleRoleChange(user, value);
+                          }}
+                        >
+                          <SelectTrigger className="h-9 w-32 rounded-lg capitalize">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            <SelectItem value="customer">Customer</SelectItem>
+                            <SelectItem value="vendor">Vendor</SelectItem>
+                            <SelectItem value="admin">Admin</SelectItem>
+                          </SelectContent>
+                        </Select>
+                      )}
                     </TableCell>
                     <TableCell>
                       {user.role === "vendor" ? (
