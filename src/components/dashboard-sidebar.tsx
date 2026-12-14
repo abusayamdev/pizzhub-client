@@ -108,8 +108,8 @@ export function DashboardSidebar({ user }: { user: DashboardUser | null }) {
 
               <SidebarMenuItem>
                 <SidebarMenuButton
-                  render={<Link href="/profile-settings" />}
-                  isActive={pathname === "/profile-settings"}
+                  render={<Link href="/dashboard/profile-settings" />}
+                  isActive={pathname === "/dashboard/profile-settings"}
                   tooltip="Profile Settings"
                 >
                   <Settings className="size-4" />

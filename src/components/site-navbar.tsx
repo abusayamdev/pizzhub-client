@@ -149,7 +149,9 @@ function SiteNavbarInner() {
                   <LayoutDashboard className="size-4" />
                   Dashboard
                 </DropdownMenuItem>
-                <DropdownMenuItem onClick={() => router.push("/profile-settings")}>
+                <DropdownMenuItem
+                  onClick={() => router.push("/dashboard/profile-settings")}
+                >
                   <Settings className="size-4" />
                   Profile Settings
                 </DropdownMenuItem>
@@ -231,7 +233,7 @@ function SiteNavbarInner() {
                   Dashboard
                 </Link>
                 <Link
-                  href="/profile-settings"
+                  href="/dashboard/profile-settings"
                   onClick={() => setMobileOpen(false)}
                   className={cn(buttonVariants({ variant: "outline" }), "w-full justify-start")}
                 >
