@@ -4,7 +4,9 @@ import { mongodbAdapter } from "@better-auth/mongo-adapter"
 
 // All secrets come from environment variables — never hardcode them.
 // Copy .env.example to .env.local and fill in your own values.
-const dbUri = process.env.BETTER_AUTH_DB_URI
+// Falls back to MONGODB_URI so one copy of the connection string
+// works for both the client auth and the Express server.
+const dbUri = process.env.BETTER_AUTH_DB_URI || process.env.MONGODB_URI
 if (!dbUri) {
     console.warn(
         "BETTER_AUTH_DB_URI is not set — auth will fail until .env.local is configured (see .env.example)."
@@ -26,9 +28,15 @@ const isLocalhostUrl =
 const baseURL =
     productionUrl ??
     (process.env.VERCEL && isLocalhostUrl ? undefined : envBaseUrl)
-const trustedOrigins = productionUrl
-    ? [productionUrl, "http://localhost:3000"]
-    : undefined
+// Always list the origins Better Auth should trust — leaving this
+// undefined breaks browser sign-ins with INVALID_ORIGIN.
+const trustedOrigins = [
+    ...new Set(
+        [productionUrl, envBaseUrl, "http://localhost:3000"].filter(
+            (v): v is string => Boolean(v)
+        )
+    ),
+]
 
 export const auth = betterAuth({
     secret: process.env.BETTER_AUTH_SECRET,
