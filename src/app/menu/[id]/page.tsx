@@ -25,10 +25,11 @@ async function ItemDetailsContent({
 }) {
   const { id } = await params;
 
-  // Item details are private: logged-out visitors go to sign-in first.
+  // Item details are private: logged-out visitors go to sign-in first,
+  // then come back to this item after logging in.
   const session = await getSession();
   if (!session) {
-    redirect("/sign-in");
+    redirect(`/sign-in?redirectTo=${encodeURIComponent(`/menu/${id}`)}`);
   }
   if (session.user?.isBlocked) {
     redirect("/unauthorized");

@@ -55,8 +55,12 @@ export const protectedMutation = async (
 
 export const requireRole = async (role: string) => {
   const session = await getSession();
+  // Logged-out visitors belong on the sign-in page; a signed-in user
+  // with the wrong role (or a blocked account) gets unauthorized.
+  if (!session) {
+    redirect("/sign-in");
+  }
   if (
-    !session ||
     (session.user?.role as string) !== role ||
     session.user?.isBlocked
   ) {

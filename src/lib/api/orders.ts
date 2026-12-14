@@ -2,8 +2,12 @@
 import { authFetch, protectedMutation } from "@/lib/core/server";
 import type { CreateOrderData, Order, OrderStatus } from "@/lib/types/order";
 
+// On Vercel always use the deployed API. A stale localhost value in
+// the project env vars would otherwise make every fetch fail there.
 const BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "https://pizzahub-server-main.vercel.app";
+  process.env.VERCEL === "1"
+    ? "https://pizzahub-server-main.vercel.app"
+    : process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000";
 
 export const createOrder = async (data: CreateOrderData) => {
   const res = await protectedMutation(`${BASE_URL}/orders`, "POST", data);

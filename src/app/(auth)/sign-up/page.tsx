@@ -116,7 +116,7 @@ function SignUpForm() {
       }
 
       toast.success("Account created successfully!");
-      router.push(role === "vendor" ? "/dashboard/vendor" : "/dashboard/customer");
+      router.push(role === "vendor" ? "/dashboard/vendor" : "/");
       router.refresh();
     } catch {
       setError("Something went wrong. Please try again.");
@@ -127,7 +127,10 @@ function SignUpForm() {
   }
 
   async function handleGoogle() {
-    await signIn.social({ provider: "google", callbackURL: "/dashboard" });
+    await signIn.social({
+      provider: "google",
+      callbackURL: "/dashboard?from=login",
+    });
   }
 
   return (

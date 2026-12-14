@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import {
   ArrowRight,
@@ -39,8 +39,19 @@ const panelPoints = [
   },
 ];
 
-export default function SignInPage() {
+function SignInContent() {
   const router = useRouter();
+  const searchParams = useSearchParams();
+
+  // Where to go after login when the user arrived from a protected
+  // page (e.g. an item's View Details). Only same-site paths count.
+  const redirectParam = searchParams.get("redirectTo");
+  const redirectTo =
+    redirectParam &&
+    redirectParam.startsWith("/") &&
+    !redirectParam.startsWith("//")
+      ? redirectParam
+      : null;
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
@@ -71,12 +82,15 @@ export default function SignInPage() {
       // DB can also hold "admin", so widen to string for the comparison.
       const { data: session } = await authClient.getSession();
       const role = session?.user?.role as string | undefined;
+      // Customers land back on the homepage to keep browsing;
+      // vendor/admin go straight to their dashboards.
       router.push(
-        role === "vendor"
-          ? "/dashboard/vendor"
-          : role === "admin"
-            ? "/dashboard/admin"
-            : "/dashboard/customer"
+        redirectTo ??
+          (role === "vendor"
+            ? "/dashboard/vendor"
+            : role === "admin"
+              ? "/dashboard/admin"
+              : "/")
       );
       router.refresh();
     } catch {
@@ -88,7 +102,10 @@ export default function SignInPage() {
   }
 
   async function handleGoogle() {
-    await signIn.social({ provider: "google", callbackURL: "/dashboard" });
+    await signIn.social({
+      provider: "google",
+      callbackURL: redirectTo ?? "/dashboard?from=login",
+    });
   }
 
   async function handleForgotPassword() {
@@ -244,5 +261,19 @@ export default function SignInPage() {
         </div>
       </div>
     </div>
+  );
+}
+
+export default function SignInPage() {
+  return (
+    <Suspense
+      fallback={
+        <p className="py-16 text-center text-muted-foreground">
+          Loading sign in…
+        </p>
+      }
+    >
+      <SignInContent />
+    </Suspense>
   );
 }

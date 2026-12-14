@@ -69,6 +69,12 @@ function SiteNavbarInner() {
   const role = user?.role as string | undefined;
   const dashboardHref = dashboardHrefForRole(role);
 
+  // Logged-in users also get a Dashboard shortcut in the main nav.
+  // It points at /dashboard, which forwards to their own role's home.
+  const navLinks = user
+    ? [...publicLinks, { label: "Dashboard", href: "/dashboard" }]
+    : publicLinks;
+
   async function handleLogout() {
     await signOut();
     router.push("/");
@@ -78,7 +84,7 @@ function SiteNavbarInner() {
   const navLinkClass = (href: string) =>
     cn(
       "rounded-md px-3 py-2 text-sm font-medium transition-colors",
-      pathname === href
+      pathname === href || pathname?.startsWith(`${href}/`)
         ? "text-primary"
         : "text-foreground/80 hover:text-primary"
     );
@@ -102,7 +108,7 @@ function SiteNavbarInner() {
         </Link>
 
         <nav className="hidden items-center gap-1 md:flex">
-          {publicLinks.map((link) => (
+          {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
@@ -190,7 +196,7 @@ function SiteNavbarInner() {
       {mobileOpen && (
         <div className="border-t border-border px-4 py-3 md:hidden">
           <nav className="flex flex-col">
-            {publicLinks.map((link) => (
+            {navLinks.map((link) => (
               <Link
                 key={link.href}
                 href={link.href}

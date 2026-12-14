@@ -14,9 +14,26 @@ if (!dbUri) {
 const client = new MongoClient(dbUri ?? "mongodb://127.0.0.1:27017/pizzahubdb")
 const db = client.db("pizzahubdb")
 
+// A stale localhost BETTER_AUTH_URL copied into Vercel makes every
+// browser sign-in fail with INVALID_ORIGIN, so on Vercel the real
+// production host wins over whatever is in the env var.
+const productionUrl = process.env.VERCEL_PROJECT_PRODUCTION_URL
+    ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
+    : null
+const envBaseUrl = process.env.BETTER_AUTH_URL
+const isLocalhostUrl =
+    envBaseUrl?.includes("localhost") || envBaseUrl?.includes("127.0.0.1")
+const baseURL =
+    productionUrl ??
+    (process.env.VERCEL && isLocalhostUrl ? undefined : envBaseUrl)
+const trustedOrigins = productionUrl
+    ? [productionUrl, "http://localhost:3000"]
+    : undefined
+
 export const auth = betterAuth({
     secret: process.env.BETTER_AUTH_SECRET,
-    baseURL: process.env.BETTER_AUTH_URL,
+    baseURL,
+    trustedOrigins,
 
     emailAndPassword: {
         enabled: true,
