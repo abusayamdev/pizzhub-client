@@ -1,8 +1,25 @@
+import { Suspense } from "react";
 import { getTransactions } from "@/lib/api/payments";
 import type { Transaction } from "@/lib/types/payment";
 import { TransactionsTable } from "./_components/transactions-table";
 
-export default async function AdminTransactionsPage() {
+// The session/transactions load per request, so they run inside
+// this boundary — the shell can paint instantly instead of waiting.
+export default function AdminTransactionsPage() {
+  return (
+    <Suspense
+      fallback={
+        <p className="py-16 text-center text-muted-foreground">
+          Loading your dashboard…
+        </p>
+      }
+    >
+      <AdminTransactionsContent />
+    </Suspense>
+  );
+}
+
+async function AdminTransactionsContent() {
   let transactions: Transaction[] = [];
   let loadError = "";
 

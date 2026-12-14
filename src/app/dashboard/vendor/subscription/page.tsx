@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { Check, CreditCard, Crown, ShieldCheck } from "lucide-react";
 import { getSession } from "@/lib/core/server";
 import { getVendorStats } from "@/lib/api/stats";
@@ -22,7 +23,27 @@ const premiumFeatures = [
   "Everything in the Free plan",
 ];
 
-export default async function VendorSubscriptionPage({
+// searchParams and the session load per request, so they run
+// inside this boundary — the shell can paint instantly instead.
+export default function VendorSubscriptionPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ checkout?: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <p className="py-16 text-center text-muted-foreground">
+          Loading your dashboard…
+        </p>
+      }
+    >
+      <VendorSubscriptionContent searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function VendorSubscriptionContent({
   searchParams,
 }: {
   searchParams: Promise<{ checkout?: string }>;

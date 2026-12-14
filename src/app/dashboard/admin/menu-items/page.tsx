@@ -1,8 +1,29 @@
+import { Suspense } from "react";
 import { getAdminMenuItems } from "@/lib/api/menu";
 import type { MenuItem } from "@/lib/types/menu";
 import { AdminMenuItemsTable } from "./_components/admin-menu-items-table";
 
-export default async function AdminMenuItemsPage({
+// searchParams and the items load per request, so they run
+// inside this boundary — the shell can paint instantly instead.
+export default function AdminMenuItemsPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ search?: string; status?: string; category?: string }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <p className="py-16 text-center text-muted-foreground">
+          Loading your dashboard…
+        </p>
+      }
+    >
+      <AdminMenuItemsContent searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function AdminMenuItemsContent({
   searchParams,
 }: {
   searchParams: Promise<{ search?: string; status?: string; category?: string }>;

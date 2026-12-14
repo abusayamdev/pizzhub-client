@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import {
   Ban,
   CheckCircle2,
@@ -11,7 +12,23 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { StatCard } from "@/components/dashboard/stat-card";
 import { StatusPieChart } from "@/components/dashboard/status-charts";
 
-export default async function CustomerOverviewPage() {
+// The session/stats load per request, so they run inside this
+// boundary — the shell can paint instantly instead of waiting.
+export default function CustomerOverviewPage() {
+  return (
+    <Suspense
+      fallback={
+        <p className="py-16 text-center text-muted-foreground">
+          Loading your dashboard…
+        </p>
+      }
+    >
+      <CustomerOverviewContent />
+    </Suspense>
+  );
+}
+
+async function CustomerOverviewContent() {
   let stats: CustomerStats | null = null;
   let loadError = "";
 

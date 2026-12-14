@@ -1,8 +1,25 @@
+import { Suspense } from "react";
 import { getOrders } from "@/lib/api/orders";
 import type { Order } from "@/lib/types/order";
 import { CustomerOrdersList } from "./_components/customer-orders-list";
 
-export default async function VendorOrdersPage() {
+// The session/orders load per request, so they run inside this
+// boundary — the shell can paint instantly instead of waiting.
+export default function VendorOrdersPage() {
+  return (
+    <Suspense
+      fallback={
+        <p className="py-16 text-center text-muted-foreground">
+          Loading your dashboard…
+        </p>
+      }
+    >
+      <VendorOrdersContent />
+    </Suspense>
+  );
+}
+
+async function VendorOrdersContent() {
   let orders: Order[] = [];
   let loadError = "";
 

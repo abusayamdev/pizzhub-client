@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import {
   Clock,
   CreditCard,
@@ -16,7 +17,23 @@ import {
   StatusPieChart,
 } from "@/components/dashboard/status-charts";
 
-export default async function AdminOverviewPage() {
+// The session/stats load per request, so they run inside this
+// boundary — the shell can paint instantly instead of waiting.
+export default function AdminOverviewPage() {
+  return (
+    <Suspense
+      fallback={
+        <p className="py-16 text-center text-muted-foreground">
+          Loading your dashboard…
+        </p>
+      }
+    >
+      <AdminOverviewContent />
+    </Suspense>
+  );
+}
+
+async function AdminOverviewContent() {
   let stats: AdminStats | null = null;
   let loadError = "";
 

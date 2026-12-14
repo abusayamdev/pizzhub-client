@@ -1,9 +1,35 @@
+import { Suspense } from "react";
 import { getSession } from "@/lib/core/server";
 import { getUsers } from "@/lib/api/user";
 import type { ManagedUser } from "@/lib/types/user";
 import { UsersTable } from "./_components/users-table";
 
-export default async function AdminUsersPage({
+// searchParams and the users load per request, so they run
+// inside this boundary — the shell can paint instantly instead.
+export default function AdminUsersPage({
+  searchParams,
+}: {
+  searchParams: Promise<{
+    search?: string;
+    role?: string;
+    plan?: string;
+    page?: string;
+  }>;
+}) {
+  return (
+    <Suspense
+      fallback={
+        <p className="py-16 text-center text-muted-foreground">
+          Loading your dashboard…
+        </p>
+      }
+    >
+      <AdminUsersContent searchParams={searchParams} />
+    </Suspense>
+  );
+}
+
+async function AdminUsersContent({
   searchParams,
 }: {
   searchParams: Promise<{

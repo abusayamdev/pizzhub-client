@@ -1,3 +1,4 @@
+import { Suspense } from "react";
 import { redirect } from "next/navigation";
 import { getVendorStats } from "@/lib/api/stats";
 import {
@@ -9,7 +10,23 @@ import {
 } from "@/components/ui/card";
 import { MenuItemForm } from "../_components/menu-item-form";
 
-export default async function AddMenuItemPage() {
+// The stats check loads per request, so it runs inside this
+// boundary — the shell can paint instantly instead of waiting.
+export default function AddMenuItemPage() {
+  return (
+    <Suspense
+      fallback={
+        <p className="py-16 text-center text-muted-foreground">
+          Loading your dashboard…
+        </p>
+      }
+    >
+      <AddMenuItemContent />
+    </Suspense>
+  );
+}
+
+async function AddMenuItemContent() {
   // Free vendors stop at 3 posts — send them to upgrade first
   // instead of letting them fill in the whole form for nothing.
   try {
