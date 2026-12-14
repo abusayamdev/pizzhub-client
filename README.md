@@ -119,6 +119,8 @@ Never commit `.env` files — only variable **names** are listed here.
 | `GOOGLE_CLIENT_ID` / `GOOGLE_CLIENT_SECRET` | Google OAuth credentials |
 | `NEXT_PUBLIC_IMGBBB_API_KEY` | ImgBB key for image uploads |
 | `NEXT_PUBLIC_API_BASE_URL` | Express server base URL |
+| `STRIPE_SECRET_KEY` | Server-only Stripe key for the checkout route handler |
+| `STRIPE_PREMIUM_PRICE_ID` | One-time Premium price id (`price_...`) |
 
 **Server (`.env`):**
 
