@@ -3,6 +3,7 @@ import Link from "next/link";
 import { redirect } from "next/navigation";
 import { getSession } from "@/lib/core/server";
 import { stripe } from "@/lib/stripe";
+import { verifyCheckoutSession } from "@/lib/api/payments";
 import { CheckCircle2 } from "lucide-react";
 import { buttonVariants } from "@/components/ui/button";
 import {
@@ -61,6 +62,10 @@ async function PaymentSuccessContent({
           email: checkoutSession.customer_details?.email ?? undefined,
           transactionId: paymentIntent?.id ?? checkoutSession.id,
         };
+
+        // Belt and braces: verify with the server right away in case
+        // the webhook is delayed or can't reach this environment.
+        await verifyCheckoutSession(checkoutSession.id);
       }
     } catch (error) {
       const digest = (error as { digest?: string })?.digest ?? "";

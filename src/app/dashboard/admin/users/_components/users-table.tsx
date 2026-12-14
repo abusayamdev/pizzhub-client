@@ -77,6 +77,7 @@ type UsersTableProps = {
   users: ManagedUser[];
   initialSearch: string;
   initialRole: string;
+  initialPlan?: string;
   currentUserId?: string;
   loadError?: string;
   totalPages?: number;
@@ -87,6 +88,7 @@ export function UsersTable({
   users,
   initialSearch,
   initialRole,
+  initialPlan = "all",
   currentUserId,
   loadError = "",
   totalPages = 1,
@@ -95,15 +97,21 @@ export function UsersTable({
   const router = useRouter();
   const [searchInput, setSearchInput] = useState(initialSearch);
   const [roleFilter, setRoleFilter] = useState(initialRole || "all");
+  const [planFilter, setPlanFilter] = useState(initialPlan || "all");
   const [busyId, setBusyId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [userToDelete, setUserToDelete] = useState<ManagedUser | null>(null);
   const [roleBusyId, setRoleBusyId] = useState<string | null>(null);
 
-  function applyFilters(nextSearch: string, nextRole: string) {
+  function applyFilters(
+    nextSearch: string,
+    nextRole: string,
+    nextPlan: string
+  ) {
     const params = new URLSearchParams();
     if (nextSearch.trim()) params.set("search", nextSearch.trim());
     if (nextRole !== "all") params.set("role", nextRole);
+    if (nextPlan !== "all") params.set("plan", nextPlan);
     const qs = params.toString();
     router.push(`/dashboard/admin/users${qs ? `?${qs}` : ""}`);
   }
@@ -112,6 +120,7 @@ export function UsersTable({
     const params = new URLSearchParams();
     if (initialSearch.trim()) params.set("search", initialSearch.trim());
     if (initialRole !== "all") params.set("role", initialRole);
+    if (initialPlan !== "all") params.set("plan", initialPlan);
     params.set("page", String(page));
     router.push(`/dashboard/admin/users?${params.toString()}`);
   }
@@ -181,7 +190,7 @@ export function UsersTable({
         className="flex flex-col gap-2 sm:flex-row"
         onSubmit={(e) => {
           e.preventDefault();
-          applyFilters(searchInput, roleFilter);
+          applyFilters(searchInput, roleFilter, planFilter);
         }}
       >
         <div className="relative flex-1">
@@ -198,7 +207,7 @@ export function UsersTable({
           onValueChange={(value) => {
             if (!value) return;
             setRoleFilter(value);
-            applyFilters(searchInput, value);
+            applyFilters(searchInput, value, planFilter);
           }}
         >
           <SelectTrigger className="h-10 w-full rounded-xl bg-card capitalize sm:w-44">
@@ -215,6 +224,29 @@ export function UsersTable({
             <SelectItem value="admin">Admin</SelectItem>
           </SelectContent>
         </Select>
+
+        <Select
+          value={planFilter}
+          onValueChange={(value) => {
+            if (!value) return;
+            setPlanFilter(value);
+            applyFilters(searchInput, roleFilter, value);
+          }}
+        >
+          <SelectTrigger className="h-10 w-full rounded-xl bg-card capitalize sm:w-44">
+            <SelectValue>
+              {(value) =>
+                !value || value === "all" ? "All plans" : String(value)
+              }
+            </SelectValue>
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All plans</SelectItem>
+            <SelectItem value="premium">Premium</SelectItem>
+            <SelectItem value="free">Free</SelectItem>
+          </SelectContent>
+        </Select>
+
         <Button type="submit" className="h-10 rounded-xl">
           Search
         </Button>
@@ -251,6 +283,11 @@ export function UsersTable({
             ) : (
               users.map((user) => {
                 const isOwnAccount = user._id === currentUserId;
+                // An expired premium period shows as Expired, not Premium.
+                const premiumExpired =
+                  user.subscriptionPlan === "premium" &&
+                  !!user.subscriptionExpiresAt &&
+                  new Date(user.subscriptionExpiresAt) <= new Date();
                 return (
                   <TableRow key={user._id}>
                     <TableCell>
@@ -304,13 +341,20 @@ export function UsersTable({
                       {user.role === "vendor" ? (
                         <Badge
                           variant={
-                            user.subscriptionPlan === "premium"
+                            user.subscriptionPlan === "premium" &&
+                            !premiumExpired
                               ? "default"
                               : "outline"
                           }
-                          className="capitalize"
+                          className={
+                            premiumExpired
+                              ? "capitalize text-muted-foreground"
+                              : "capitalize"
+                          }
                         >
-                          {user.subscriptionPlan ?? "free"}
+                          {premiumExpired
+                            ? "Expired"
+                            : (user.subscriptionPlan ?? "free")}
                         </Badge>
                       ) : (
                         <span className="text-muted-foreground">—</span>

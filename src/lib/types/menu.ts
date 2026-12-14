@@ -23,6 +23,7 @@ export type VendorSummary = {
   image?: string | null;
   businessName?: string | null;
   subscriptionPlan?: string;
+  subscriptionExpiresAt?: string | null;
 };
 
 export type MenuItem = {

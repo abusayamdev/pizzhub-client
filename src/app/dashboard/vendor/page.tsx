@@ -31,6 +31,12 @@ export default async function VendorOverviewPage() {
     loadError = "Could not load your overview. Please try again.";
   }
 
+  // Premium only counts while its paid period is still running.
+  const isPremium =
+    stats?.subscriptionPlan === "premium" &&
+    !!stats.subscriptionExpiresAt &&
+    new Date(stats.subscriptionExpiresAt) > new Date();
+
   return (
     <div>
       <h1 className="font-heading text-2xl font-bold sm:text-3xl">
@@ -81,16 +87,16 @@ export default async function VendorOverviewPage() {
                 </span>
                 <div>
                   <p className="font-heading text-lg font-bold capitalize">
-                    {stats.subscriptionPlan} plan
+                    {isPremium ? "Premium plan" : "Free plan"}
                   </p>
                   <p className="text-sm text-muted-foreground">
-                    {stats.subscriptionPlan === "premium"
+                    {isPremium
                       ? `Active until ${formatDate(stats.subscriptionExpiresAt)} · unlimited published items`
                       : "Free plan — up to 3 published items"}
                   </p>
                 </div>
               </div>
-              {stats.subscriptionPlan === "premium" ? (
+              {isPremium ? (
                 <Link
                   href="/dashboard/vendor/subscription"
                   className={cn(

@@ -79,7 +79,14 @@ async function ItemDetailsContent({
   const userId = session.user?.id;
   const isOwnItem = item.vendorId === userId;
   const canOrder = role === "customer" && !isOwnItem;
-  const isPremium = item.vendor?.subscriptionPlan === "premium";
+  // The badge stays only while the vendor's paid period is running.
+  const vendorExpiresAt = item.vendor?.subscriptionExpiresAt
+    ? new Date(item.vendor.subscriptionExpiresAt)
+    : null;
+  const isPremium =
+    item.vendor?.subscriptionPlan === "premium" &&
+    vendorExpiresAt !== null &&
+    vendorExpiresAt > new Date();
 
   return (
     <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">

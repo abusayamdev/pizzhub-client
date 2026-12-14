@@ -32,6 +32,7 @@ export type AdminStats = {
   totalMenuItems: number;
   pendingMenuItems: number;
   totalTransactions: number;
+  premiumSubscribers: number;
   itemsByStatus: Record<MenuItemStatus, number>;
 };
 

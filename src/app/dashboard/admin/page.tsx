@@ -1,6 +1,7 @@
 import {
   Clock,
   CreditCard,
+  Crown,
   Store,
   User,
   Users,
@@ -42,7 +43,7 @@ export default async function AdminOverviewPage() {
         </p>
       ) : (
         <>
-          <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-6">
+          <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-3 xl:grid-cols-4">
             <StatCard title="Total Users" value={stats.totalUsers} Icon={Users} />
             <StatCard
               title="Vendors"
@@ -70,6 +71,13 @@ export default async function AdminOverviewPage() {
               valueClassName={
                 stats.pendingMenuItems > 0 ? "text-amber-600" : undefined
               }
+            />
+            <StatCard
+              title="Premium Subscribers"
+              value={stats.premiumSubscribers}
+              description="Vendors on an active Premium plan"
+              Icon={Crown}
+              iconClassName="bg-amber-100 text-amber-600"
             />
             <StatCard
               title="Transactions"

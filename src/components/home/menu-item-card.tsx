@@ -7,7 +7,14 @@ import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 export function MenuItemCard({ item }: { item: MenuItem }) {
-  const isPremium = item.vendor?.subscriptionPlan === "premium";
+  // A premium badge only shows while the paid period is still running.
+  const expiresAt = item.vendor?.subscriptionExpiresAt
+    ? new Date(item.vendor.subscriptionExpiresAt)
+    : null;
+  const isPremium =
+    item.vendor?.subscriptionPlan === "premium" &&
+    expiresAt !== null &&
+    expiresAt > new Date();
   const vendorName = item.vendor?.businessName || item.vendor?.name;
 
   return (

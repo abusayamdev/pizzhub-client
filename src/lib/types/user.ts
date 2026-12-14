@@ -16,6 +16,7 @@ export type ManagedUser = {
   role?: string;
   businessName?: string;
   subscriptionPlan?: string;
+  subscriptionExpiresAt?: string;
   isBlocked?: boolean;
   premium?: boolean;
   createdAt?: string;
