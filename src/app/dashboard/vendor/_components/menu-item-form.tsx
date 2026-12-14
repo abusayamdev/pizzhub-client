@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Loader2, Upload, X } from "lucide-react";
@@ -29,6 +29,7 @@ type NewImage = { file: File; preview: string };
 
 export function MenuItemForm({ mode, itemId, initial }: MenuItemFormProps) {
   const router = useRouter();
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [itemName, setItemName] = useState(initial?.itemName ?? "");
   const [category, setCategory] = useState(initial?.category ?? "");
   const [description, setDescription] = useState(initial?.description ?? "");
@@ -60,6 +61,21 @@ export function MenuItemForm({ mode, itemId, initial }: MenuItemFormProps) {
       URL.revokeObjectURL(prev[index].preview);
       return prev.filter((_, i) => i !== index);
     });
+  }
+
+  // Clears everything back to a blank form. Needed after creating an
+  // item, otherwise revisiting the add page shows the previous data.
+  function resetForm() {
+    setItemName("");
+    setCategory("");
+    setDescription("");
+    setPrice("");
+    setLocation("");
+    setExistingUrls([]);
+    newImages.forEach((image) => URL.revokeObjectURL(image.preview));
+    setNewImages([]);
+    setError("");
+    if (fileInputRef.current) fileInputRef.current.value = "";
   }
 
   async function handleSubmit(e: React.FormEvent) {
@@ -113,6 +129,7 @@ export function MenuItemForm({ mode, itemId, initial }: MenuItemFormProps) {
             ? "Menu item added. It is now pending admin approval."
             : "Menu item updated successfully!",
         );
+        if (mode === "create") resetForm();
         router.push("/dashboard/vendor/menu-items");
         router.refresh();
       } else {
@@ -231,6 +248,7 @@ export function MenuItemForm({ mode, itemId, initial }: MenuItemFormProps) {
         </label>
         <Input
           id="images"
+          ref={fileInputRef}
           type="file"
           accept="image/*"
           multiple

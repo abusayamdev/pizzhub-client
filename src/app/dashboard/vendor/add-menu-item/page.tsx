@@ -47,7 +47,8 @@ export default async function AddMenuItemPage() {
           </CardDescription>
         </CardHeader>
         <CardContent>
-          <MenuItemForm mode="create" />
+          {/* The key forces a fresh form when arriving from edit */}
+          <MenuItemForm key="create" mode="create" />
         </CardContent>
       </Card>
     </div>

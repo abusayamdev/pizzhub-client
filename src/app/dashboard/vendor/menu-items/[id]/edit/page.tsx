@@ -48,7 +48,12 @@ async function EditMenuItemContent({
           <CardDescription>Update the fields below.</CardDescription>
         </CardHeader>
         <CardContent>
-          <MenuItemForm mode="edit" itemId={item._id} initial={item} />
+          <MenuItemForm
+            key={item._id}
+            mode="edit"
+            itemId={item._id}
+            initial={item}
+          />
         </CardContent>
       </Card>
     </div>
