@@ -120,6 +120,12 @@ export function MenuItemForm({ mode, itemId, initial }: MenuItemFormProps) {
           result?.message || "Could not save this item. Please try again.";
         setError(message);
         toast.error(message);
+
+        // Free-plan limit reached — take the vendor to the
+        // subscription page so they can upgrade straight away.
+        if (mode === "create" && message.toLowerCase().includes("free plan")) {
+          setTimeout(() => router.push("/dashboard/vendor/subscription"), 1200);
+        }
       }
     } catch {
       toast.error("Something went wrong. Please try again.");

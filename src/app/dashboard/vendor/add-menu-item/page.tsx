@@ -1,3 +1,5 @@
+import { redirect } from "next/navigation";
+import { getVendorStats } from "@/lib/api/stats";
 import {
   Card,
   CardContent,
@@ -7,10 +9,32 @@ import {
 } from "@/components/ui/card";
 import { MenuItemForm } from "../_components/menu-item-form";
 
-export default function AddMenuItemPage() {
+export default async function AddMenuItemPage() {
+  // Free vendors stop at 3 posts — send them to upgrade first
+  // instead of letting them fill in the whole form for nothing.
+  try {
+    const stats = await getVendorStats();
+    const expiresAt = stats?.subscriptionExpiresAt
+      ? new Date(stats.subscriptionExpiresAt)
+      : null;
+    const isPremium =
+      stats?.subscriptionPlan === "premium" &&
+      expiresAt !== null &&
+      expiresAt > new Date();
+    if (!isPremium && (stats?.totalMenuItems ?? 0) >= 3) {
+      redirect("/dashboard/vendor/subscription");
+    }
+  } catch (error) {
+    const digest = (error as { digest?: string })?.digest ?? "";
+    if (digest.startsWith("NEXT_REDIRECT")) throw error;
+    // Stats failed to load — the form can still try, and the server
+    // enforces the same limit again when the item is saved.
+  }
   return (
     <div className="mx-auto w-full max-w-3xl">
-      <h1 className="font-heading text-3xl font-bold">Add Menu Item</h1>
+      <h1 className="font-heading text-2xl font-bold sm:text-3xl">
+        Add Menu Item
+      </h1>
       <p className="mt-2 text-sm text-muted-foreground">
         New items stay pending until an admin approves them.
       </p>

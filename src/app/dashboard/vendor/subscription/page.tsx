@@ -10,7 +10,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { UpgradeButton } from "./_components/upgrade-button";
 
 const freeFeatures = [
-  "Up to 3 published menu items",
+  "Up to 3 menu item posts",
   "Basic vendor dashboard",
   "Order management",
 ];

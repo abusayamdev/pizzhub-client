@@ -92,7 +92,7 @@ export default async function VendorOverviewPage() {
                   <p className="text-sm text-muted-foreground">
                     {isPremium
                       ? `Active until ${formatDate(stats.subscriptionExpiresAt)} · unlimited published items`
-                      : "Free plan — up to 3 published items"}
+                      : "Free plan — up to 3 menu item posts"}
                   </p>
                 </div>
               </div>
