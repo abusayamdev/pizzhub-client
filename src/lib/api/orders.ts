@@ -3,7 +3,7 @@ import { authFetch, protectedMutation } from "@/lib/core/server";
 import type { CreateOrderData, Order, OrderStatus } from "@/lib/types/order";
 
 const BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000";
+  process.env.NEXT_PUBLIC_API_BASE_URL || "https://pizzahub-server-main.vercel.app";
 
 export const createOrder = async (data: CreateOrderData) => {
   const res = await protectedMutation(`${BASE_URL}/orders`, "POST", data);

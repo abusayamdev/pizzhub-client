@@ -7,7 +7,7 @@ import type {
 } from "@/lib/types/stats";
 
 const BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000";
+  process.env.NEXT_PUBLIC_API_BASE_URL || "https://pizzahub-server-main.vercel.app";
 
 export const getCustomerStats = async (): Promise<CustomerStats> => {
   const res = await authFetch(`${BASE_URL}/dashboard/customer-stats`);

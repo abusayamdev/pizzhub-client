@@ -3,7 +3,7 @@ import { authFetch, protectedMutation } from "@/lib/core/server";
 import type { Transaction } from "@/lib/types/payment";
 
 const BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000";
+  process.env.NEXT_PUBLIC_API_BASE_URL || "https://pizzahub-server-main.vercel.app";
 
 export const createCheckoutSession = async () => {
   const res = await protectedMutation(
