@@ -5,11 +5,19 @@ import { stripe } from "@/lib/stripe";
 
 // Creates a Stripe Checkout Session for the signed-in vendor and sends
 // the browser straight to Stripe's hosted payment page (303 redirect).
+// Errors redirect back to the subscription page with a ?checkout= flag
+// instead of dumping raw JSON in the browser (the button posts a form).
 export async function POST() {
+  const headersList = await headers();
+  const origin =
+    headersList.get("origin") ||
+    process.env.BETTER_AUTH_URL ||
+    "http://localhost:3000";
+
   const session = await getSession();
 
   if (!session) {
-    return NextResponse.json({ message: "Unauthorized" }, { status: 401 });
+    return NextResponse.redirect(`${origin}/sign-in`, 303);
   }
 
   const user = session.user;
@@ -18,7 +26,7 @@ export async function POST() {
   // Checkout is vendor-only, and the vendor id comes from the
   // session — never from anything sent by the client.
   if (role !== "vendor") {
-    return NextResponse.json({ message: "Forbidden" }, { status: 403 });
+    return NextResponse.redirect(`${origin}/unauthorized`, 303);
   }
 
   const expiresAt = user?.subscriptionExpiresAt
@@ -29,26 +37,20 @@ export async function POST() {
     expiresAt !== null &&
     expiresAt > new Date();
   if (alreadyPremium) {
-    return NextResponse.json(
-      { message: "You already have an active Premium subscription." },
-      { status: 400 }
+    return NextResponse.redirect(
+      `${origin}/dashboard/vendor/subscription?checkout=already-premium`,
+      303
     );
   }
 
   if (!stripe) {
-    return NextResponse.json(
-      { message: "Premium checkout is not configured on the server." },
-      { status: 500 }
+    return NextResponse.redirect(
+      `${origin}/dashboard/vendor/subscription?checkout=error`,
+      303
     );
   }
 
   try {
-    const headersList = await headers();
-    const origin =
-      headersList.get("origin") ||
-      process.env.BETTER_AUTH_URL ||
-      "http://localhost:3000";
-
     // Use the configured price when there is one, otherwise build
     // the one-time Premium price on the fly.
     const checkoutSession = await stripe.checkout.sessions.create({
@@ -74,9 +76,9 @@ export async function POST() {
     return NextResponse.redirect(checkoutSession.url as string, 303);
   } catch (error) {
     console.error("Create checkout session failed:", error);
-    return NextResponse.json(
-      { message: "Could not start checkout. Please try again." },
-      { status: 500 }
+    return NextResponse.redirect(
+      `${origin}/dashboard/vendor/subscription?checkout=error`,
+      303
     );
   }
 }

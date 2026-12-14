@@ -22,7 +22,12 @@ const premiumFeatures = [
   "Everything in the Free plan",
 ];
 
-export default async function VendorSubscriptionPage() {
+export default async function VendorSubscriptionPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ checkout?: string }>;
+}) {
+  const { checkout } = await searchParams;
   const session = await getSession();
   const user = session?.user;
 
@@ -73,6 +78,20 @@ export default async function VendorSubscriptionPage() {
           ? `Premium is active until ${formatDate(expiresAt?.toISOString())}.`
           : "Upgrade to publish unlimited items and get featured on the homepage."}
       </p>
+
+      {checkout === "error" && (
+        <p className="mt-5 rounded-xl bg-destructive/10 px-4 py-3 text-sm text-destructive">
+          Premium checkout is not configured on the server yet. Please try
+          again later.
+        </p>
+      )}
+
+      {checkout === "already-premium" && (
+        <p className="mt-5 rounded-xl border border-amber-500/30 bg-amber-500/10 px-4 py-3 text-sm">
+          You already have an active Premium subscription — no payment is
+          needed right now.
+        </p>
+      )}
 
       {isPremium && (
         <div className="mt-5 flex flex-wrap items-center gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/10 p-4">
