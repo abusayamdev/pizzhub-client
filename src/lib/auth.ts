@@ -32,7 +32,12 @@ const baseURL =
 // undefined breaks browser sign-ins with INVALID_ORIGIN.
 const trustedOrigins = [
     ...new Set(
-        [productionUrl, envBaseUrl, "http://localhost:3000"].filter(
+        [
+            productionUrl,
+            envBaseUrl,
+            "http://localhost:3000",
+            "http://localhost:3001",
+        ].filter(
             (v): v is string => Boolean(v)
         )
     ),

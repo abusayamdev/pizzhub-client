@@ -31,6 +31,17 @@ export default async function VendorOverviewPage() {
     loadError = "Could not load your overview. Please try again.";
   }
 
+  // An error-shaped response must never reach the charts below.
+  if (
+    !loadError &&
+    (typeof stats?.totalMenuItems !== "number" ||
+      !stats.ordersByStatus ||
+      !stats.itemsByStatus)
+  ) {
+    loadError = "Could not load your overview. Please try again.";
+    stats = null;
+  }
+
   // Premium only counts while its paid period is still running.
   const isPremium =
     stats?.subscriptionPlan === "premium" &&

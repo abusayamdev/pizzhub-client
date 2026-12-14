@@ -23,6 +23,15 @@ export default async function CustomerOverviewPage() {
     loadError = "Could not load your overview. Please try again.";
   }
 
+  // An error-shaped response must never reach the charts below.
+  if (
+    !loadError &&
+    (typeof stats?.total !== "number" || !stats.ordersByStatus)
+  ) {
+    loadError = "Could not load your overview. Please try again.";
+    stats = null;
+  }
+
   return (
     <div>
       <h1 className="font-heading text-2xl font-bold sm:text-3xl">
