@@ -6,10 +6,18 @@ import { auth } from "@/lib/auth";
 // and by lib/api modules when calling the protected Express APIs.
 export const getSession = async () => {
   "use server";
-  const session = await auth.api.getSession({
-    headers: await headers(),
-  });
-  return session;
+  try {
+    const session = await auth.api.getSession({
+      headers: await headers(),
+    });
+    return session;
+  } catch (error) {
+    // A cold/slow database must not crash the whole page — treat it
+    // like "not signed in" so guards send the user to sign-in, where
+    // a refresh works once MongoDB is awake again.
+    console.error("Get session failed:", error);
+    return null;
+  }
 };
 
 export const getToken = async () => {

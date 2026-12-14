@@ -132,7 +132,7 @@ export default async function VendorOverviewPage() {
               </CardHeader>
               <CardContent>
                 <StatusPieChart
-                  data={Object.entries(stats.ordersByStatus).map(
+                  data={Object.entries(stats.ordersByStatus ?? {}).map(
                     ([name, value]) => ({
                       name,
                       value,
@@ -151,7 +151,7 @@ export default async function VendorOverviewPage() {
               </CardHeader>
               <CardContent>
                 <StatusBarChart
-                  data={Object.entries(stats.itemsByStatus).map(
+                  data={Object.entries(stats.itemsByStatus ?? {}).map(
                     ([name, value]) => ({
                       name,
                       value,

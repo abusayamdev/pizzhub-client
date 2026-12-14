@@ -1,5 +1,6 @@
 "use client";
 
+import { useSyncExternalStore } from "react";
 import {
   Bar,
   BarChart,
@@ -28,9 +29,22 @@ function EmptyChart() {
   );
 }
 
+// Recharts measures its container in the browser, so render the
+// charts only after mount — this avoids SSR hydration crashes.
+function useMounted() {
+  return useSyncExternalStore(
+    () => () => {},
+    () => true,
+    () => false
+  );
+}
+
 // Donut chart used for order/user breakdowns.
 export function StatusPieChart({ data }: { data: ChartDatum[] }) {
+  const mounted = useMounted();
   const visible = data.filter((d) => d.value > 0);
+
+  if (!mounted) return <div className="h-72" aria-hidden="true" />;
   if (visible.length === 0) return <EmptyChart />;
 
   return (
@@ -59,6 +73,9 @@ export function StatusPieChart({ data }: { data: ChartDatum[] }) {
 
 // Bar chart used for per-status counts.
 export function StatusBarChart({ data }: { data: ChartDatum[] }) {
+  const mounted = useMounted();
+
+  if (!mounted) return <div className="h-72" aria-hidden="true" />;
   if (data.every((d) => d.value === 0)) return <EmptyChart />;
 
   return (

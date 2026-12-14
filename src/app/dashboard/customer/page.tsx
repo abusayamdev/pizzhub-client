@@ -85,7 +85,7 @@ export default async function CustomerOverviewPage() {
             </CardHeader>
             <CardContent>
               <StatusPieChart
-                data={Object.entries(stats.ordersByStatus).map(
+                data={Object.entries(stats.ordersByStatus ?? {}).map(
                   ([name, value]) => ({
                     name,
                     value,

@@ -132,7 +132,7 @@ export default async function AdminOverviewPage() {
               </CardHeader>
               <CardContent>
                 <StatusBarChart
-                  data={Object.entries(stats.itemsByStatus).map(
+                  data={Object.entries(stats.itemsByStatus ?? {}).map(
                     ([name, value]) => ({
                       name,
                       value,

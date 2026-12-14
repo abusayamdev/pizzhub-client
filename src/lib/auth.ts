@@ -13,7 +13,11 @@ if (!dbUri) {
     )
 }
 
-const client = new MongoClient(dbUri ?? "mongodb://127.0.0.1:27017/pizzahubdb")
+const client = new MongoClient(dbUri ?? "mongodb://127.0.0.1:27017/pizzahubdb", {
+    // Fail fast instead of hanging a serverless request for 30s
+    // while a cold cluster wakes up.
+    serverSelectionTimeoutMS: 8000,
+})
 const db = client.db("pizzahubdb")
 
 // A stale localhost BETTER_AUTH_URL copied into Vercel makes every
