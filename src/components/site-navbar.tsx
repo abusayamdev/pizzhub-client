@@ -15,7 +15,7 @@ import {
 import { signOut, useSession } from "@/lib/auth-client";
 import { ThemeToggle } from "@/components/theme-toggle";
 import { buttonVariants } from "@/components/ui/button";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { UserAvatar } from "@/components/shared/user-avatar";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -31,17 +31,6 @@ const publicLinks = [
   { label: "Home", href: "/" },
   { label: "Browse Menu", href: "/browse-menu" },
 ];
-
-function getInitials(name?: string | null) {
-  if (!name) return "?";
-  return name
-    .split(" ")
-    .map((part) => part[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
 
 function dashboardHrefForRole(role?: string | null) {
   if (role === "vendor") return "/dashboard/vendor";
@@ -128,14 +117,7 @@ function SiteNavbarInner() {
           ) : user ? (
             <DropdownMenu>
               <DropdownMenuTrigger className="flex items-center gap-2 rounded-full py-1 pl-1 pr-2 transition-colors hover:bg-muted">
-                <Avatar className="size-8">
-                  {user.image && (
-                    <AvatarImage src={user.image} alt={user.name ?? ""} />
-                  )}
-                  <AvatarFallback className="text-xs font-semibold">
-                    {getInitials(user.name)}
-                  </AvatarFallback>
-                </Avatar>
+                <UserAvatar image={user.image} name={user.name} />
                 <span className="max-w-32 truncate text-sm font-medium">
                   {user.name}
                 </span>
@@ -215,14 +197,7 @@ function SiteNavbarInner() {
             {!isPending && user && (
               <div className="mt-3 space-y-2 border-t border-border pt-3">
                 <div className="flex items-center gap-2 px-1">
-                  <Avatar className="size-8">
-                    {user.image && (
-                      <AvatarImage src={user.image} alt={user.name ?? ""} />
-                    )}
-                    <AvatarFallback className="text-xs font-semibold">
-                      {getInitials(user.name)}
-                    </AvatarFallback>
-                  </Avatar>
+                  <UserAvatar image={user.image} name={user.name} />
                   <div className="min-w-0">
                     <p className="truncate text-sm font-medium">{user.name}</p>
                     <p className="truncate text-xs text-muted-foreground">

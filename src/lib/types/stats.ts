@@ -36,6 +36,13 @@ export type AdminStats = {
   itemsByStatus: Record<MenuItemStatus, number>;
 };
 
+// One slice/bar of a status chart: a label, its count and its colour.
+export type ChartDatum = {
+  name: string;
+  value: number;
+  color: string;
+};
+
 // Chart colours keyed by status / role name.
 export const chartColors: Record<string, string> = {
   pending: "#f59e0b",

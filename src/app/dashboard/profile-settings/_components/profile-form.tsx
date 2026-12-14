@@ -10,13 +10,11 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 
-export type ProfileFormUser = {
-  name?: string | null;
-  email?: string | null;
-  image?: string | null;
-  businessName?: string | null;
-  role?: string | null;
-};
+import type { ProfileFormUser } from "@/lib/types/user";
+
+// Re-exported so existing imports from this file keep working;
+// the type itself lives with the other user types.
+export type { ProfileFormUser } from "@/lib/types/user";
 
 export function ProfileForm({ user }: { user: ProfileFormUser }) {
   const router = useRouter();

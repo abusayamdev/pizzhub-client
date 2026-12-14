@@ -8,11 +8,11 @@ const BASE_URL =
     ? "https://pizzahub-server-main.vercel.app"
     : process.env.NEXT_PUBLIC_API_BASE_URL || "http://localhost:5000";
 
-export type ProfileUpdateData = {
-  name?: string;
-  image?: string;
-  businessName?: string;
-};
+import type { ProfileUpdateData } from "@/lib/types/user";
+
+// Re-exported so existing imports from this file keep working;
+// the type itself lives with the other user types.
+export type { ProfileUpdateData } from "@/lib/types/user";
 
 export const updateUserProfile = async (data: ProfileUpdateData) => {
   const res = await protectedMutation(

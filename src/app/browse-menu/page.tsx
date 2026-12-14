@@ -5,6 +5,7 @@ import type { MenuItem } from "@/lib/types/menu";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { MenuItemCard } from "@/components/home/menu-item-card";
+import { EmptyState } from "@/components/shared/empty-state";
 import { BrowseFilters } from "./_components/browse-filters";
 
 export default async function BrowseMenuPage({
@@ -83,22 +84,19 @@ export default async function BrowseMenuPage({
           {loadError}
         </p>
       ) : items.length === 0 ? (
-        <div className="mt-10 flex flex-col items-center gap-3 rounded-2xl border border-dashed py-16 text-center">
-          <UtensilsCrossed className="size-10 text-muted-foreground" />
-          <p className="font-heading text-lg font-semibold">
-            No pizzas match your search
-          </p>
-          <p className="max-w-sm text-sm text-muted-foreground">
-            Try a different name, category or location — new items are added
-            by local vendors every day.
-          </p>
+        <EmptyState
+          Icon={UtensilsCrossed}
+          title="No pizzas match your search"
+          description="Try a different name, category or location — new items are added by local vendors every day."
+          className="mt-10"
+        >
           <Link
             href="/browse-menu"
             className={cn(buttonVariants({ variant: "outline" }), "mt-2 rounded-xl")}
           >
             Clear filters
           </Link>
-        </div>
+        </EmptyState>
       ) : (
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (

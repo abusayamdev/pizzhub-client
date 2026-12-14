@@ -26,7 +26,8 @@ import {
   AlertDialogHeader,
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
-import { Badge } from "@/components/ui/badge";
+import { MenuItemStatusBadge } from "@/components/shared/menu-item-status-badge";
+import { EmptyState } from "@/components/shared/empty-state";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -35,13 +36,6 @@ import {
 } from "@/components/ui/card";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-
-const statusStyles: Record<MenuItem["status"], string> = {
-  approved: "bg-green-600 text-white hover:bg-green-600",
-  pending: "bg-amber-500 text-white hover:bg-amber-500",
-  rejected: "bg-destructive text-white hover:bg-destructive",
-  inactive: "bg-stone-500 text-white hover:bg-stone-500",
-};
 
 export function MyItemsList({ items }: { items: MenuItem[] }) {
   const router = useRouter();
@@ -90,13 +84,14 @@ export function MyItemsList({ items }: { items: MenuItem[] }) {
 
   if (items.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-xl border border-dashed py-16 text-center">
-        <UtensilsCrossed className="size-10 text-muted-foreground" />
-        <p className="font-medium">You haven&apos;t added any menu items yet.</p>
-        <p className="text-sm text-muted-foreground">
-          Add your first pizza and it will show up here for approval.
-        </p>
-      </div>
+      <EmptyState
+        Icon={UtensilsCrossed}
+        title="You haven't added any menu items yet."
+        description="Add your first pizza and it will show up here for approval."
+        className="rounded-xl"
+        titleClassName="font-medium"
+        descriptionClassName="text-sm text-muted-foreground"
+      />
     );
   }
 
@@ -122,14 +117,10 @@ export function MyItemsList({ items }: { items: MenuItem[] }) {
                     <UtensilsCrossed className="size-10 text-muted-foreground" />
                   </div>
                 )}
-                <Badge
-                  className={cn(
-                    "absolute left-3 top-3 capitalize",
-                    statusStyles[item.status]
-                  )}
-                >
-                  {item.status}
-                </Badge>
+                <MenuItemStatusBadge
+                  status={item.status}
+                  className="absolute left-3 top-3"
+                />
               </div>
 
               <CardContent className="pt-4">

@@ -14,7 +14,8 @@ import {
   UtensilsCrossed,
 } from "lucide-react";
 import { signOut } from "@/lib/auth-client";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import type { DashboardUser } from "@/lib/types/user";
+import { UserAvatar } from "@/components/shared/user-avatar";
 import {
   Sidebar,
   SidebarContent,
@@ -26,13 +27,6 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
 } from "@/components/ui/sidebar";
-
-type DashboardUser = {
-  name?: string | null;
-  email?: string | null;
-  image?: string | null;
-  role?: string | null;
-};
 
 const linksByRole = {
   vendor: [
@@ -59,17 +53,6 @@ const groupLabels: Record<string, string> = {
   customer: "Customer dashboard",
   admin: "Admin panel",
 };
-
-function getInitials(name?: string | null) {
-  if (!name) return "?";
-  return name
-    .split(" ")
-    .map((part) => part[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
 
 export function DashboardSidebar({ user }: { user: DashboardUser | null }) {
   const pathname = usePathname();
@@ -125,12 +108,7 @@ export function DashboardSidebar({ user }: { user: DashboardUser | null }) {
         {user ? (
           <>
             <div className="flex items-center gap-2.5 px-2 py-1.5">
-              <Avatar className="size-8">
-                {user.image && <AvatarImage src={user.image} alt={user.name ?? ""} />}
-                <AvatarFallback className="text-xs font-semibold">
-                  {getInitials(user.name)}
-                </AvatarFallback>
-              </Avatar>
+              <UserAvatar image={user.image} name={user.name} />
               <div className="min-w-0 flex-1">
                 <p className="truncate text-sm font-medium leading-tight">
                   {user.name}

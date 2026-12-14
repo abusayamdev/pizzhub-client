@@ -15,7 +15,8 @@ import {
 } from "lucide-react";
 import { deleteUser, setUserBlocked, setUserRole } from "@/lib/api/user";
 import type { ManagedUser } from "@/lib/types/user";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { formatDate } from "@/lib/formatters";
+import { UserAvatar } from "@/components/shared/user-avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -50,28 +51,6 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table";
-
-function getInitials(name?: string) {
-  if (!name) return "?";
-  return name
-    .split(" ")
-    .map((part) => part[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
-
-function formatDate(value?: string) {
-  if (!value) return "—";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "—";
-  return date.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-}
 
 type UsersTableProps = {
   users: ManagedUser[];
@@ -292,14 +271,11 @@ export function UsersTable({
                   <TableRow key={user._id}>
                     <TableCell>
                       <div className="flex items-center gap-3">
-                        <Avatar className="size-9">
-                          {user.image && (
-                            <AvatarImage src={user.image} alt={user.name ?? ""} />
-                          )}
-                          <AvatarFallback className="text-xs font-semibold">
-                            {getInitials(user.name)}
-                          </AvatarFallback>
-                        </Avatar>
+                        <UserAvatar
+                          image={user.image}
+                          name={user.name}
+                          className="size-9"
+                        />
                         <div className="min-w-0">
                           <p className="truncate font-medium">{user.name}</p>
                           <p className="truncate text-xs text-muted-foreground">

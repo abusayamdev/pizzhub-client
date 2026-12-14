@@ -5,10 +5,8 @@ import Image from "next/image";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { Loader2, Search, Trash2, UtensilsCrossed } from "lucide-react";
-import {
-  deleteAdminMenuItem,
-  setAdminMenuItemStatus,
-} from "@/lib/api/menu";
+import { formatDate } from "@/lib/formatters";
+import { deleteAdminMenuItem, setAdminMenuItemStatus } from "@/lib/api/menu";
 import {
   MENU_CATEGORIES,
   type MenuItem,
@@ -49,17 +47,6 @@ const allStatuses: MenuItemStatus[] = [
   "inactive",
 ];
 
-function formatDate(value?: string) {
-  if (!value) return "—";
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return "—";
-  return date.toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-  });
-}
-
 type AdminMenuItemsTableProps = {
   items: MenuItem[];
   initialSearch: string;
@@ -79,7 +66,7 @@ export function AdminMenuItemsTable({
   const [searchInput, setSearchInput] = useState(initialSearch);
   const [statusFilter, setStatusFilter] = useState(initialStatus || "all");
   const [categoryFilter, setCategoryFilter] = useState(
-    initialCategory || "all"
+    initialCategory || "all",
   );
   const [busyId, setBusyId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
@@ -88,7 +75,7 @@ export function AdminMenuItemsTable({
   function applyFilters(
     nextSearch: string,
     nextStatus: string,
-    nextCategory: string
+    nextCategory: string,
   ) {
     const params = new URLSearchParams();
     if (nextSearch.trim()) params.set("search", nextSearch.trim());
@@ -104,7 +91,7 @@ export function AdminMenuItemsTable({
     try {
       const result = await setAdminMenuItemStatus(
         item._id,
-        nextStatus as MenuItemStatus
+        nextStatus as MenuItemStatus,
       );
       if (result?.acknowledged) {
         toast.success(`${item.itemName} is now ${nextStatus}.`);
@@ -351,8 +338,8 @@ export function AdminMenuItemsTable({
           <AlertDialogHeader>
             <AlertDialogTitle>Delete this item?</AlertDialogTitle>
             <AlertDialogDescription>
-              {itemToDelete?.itemName} will be permanently deleted. This
-              cannot be undone.
+              {itemToDelete?.itemName} will be permanently deleted. This cannot
+              be undone.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>

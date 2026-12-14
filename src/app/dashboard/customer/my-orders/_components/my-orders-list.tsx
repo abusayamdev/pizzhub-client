@@ -38,6 +38,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { OrderStatusBadge } from "@/components/shared/order-status-badge";
+import { EmptyState } from "@/components/shared/empty-state";
 import { cn } from "@/lib/utils";
 
 // Second step of the timeline depends on where the order stands now.
@@ -91,14 +92,11 @@ export function MyOrdersList({ orders }: { orders: Order[] }) {
 
   if (orders.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed py-16 text-center">
-        <ShoppingBag className="size-10 text-muted-foreground" />
-        <p className="font-heading text-lg font-semibold">No orders yet</p>
-        <p className="max-w-sm text-sm text-muted-foreground">
-          When you order a pizza, it will show up here so you can follow its
-          status.
-        </p>
-      </div>
+      <EmptyState
+        Icon={ShoppingBag}
+        title="No orders yet"
+        description="When you order a pizza, it will show up here so you can follow its status."
+      />
     );
   }
 

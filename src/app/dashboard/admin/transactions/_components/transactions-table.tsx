@@ -11,6 +11,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { cn } from "@/lib/utils";
+import { EmptyState } from "@/components/shared/empty-state";
 
 // Read-only on purpose: payment records come from Stripe webhooks
 // and must never be edited from the panel.
@@ -21,16 +22,11 @@ export function TransactionsTable({
 }) {
   if (transactions.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed py-16 text-center">
-        <CreditCard className="size-10 text-muted-foreground" />
-        <p className="font-heading text-lg font-semibold">
-          No transactions yet
-        </p>
-        <p className="max-w-sm text-sm text-muted-foreground">
-          Premium purchases by vendors will appear here once payments start
-          coming through Stripe.
-        </p>
-      </div>
+      <EmptyState
+        Icon={CreditCard}
+        title="No transactions yet"
+        description="Premium purchases by vendors will appear here once payments start coming through Stripe."
+      />
     );
   }
 

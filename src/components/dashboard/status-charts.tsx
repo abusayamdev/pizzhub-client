@@ -15,11 +15,11 @@ import {
   YAxis,
 } from "recharts";
 
-export type ChartDatum = {
-  name: string;
-  value: number;
-  color: string;
-};
+import type { ChartDatum } from "@/lib/types/stats";
+
+// Re-exported so existing imports from this file keep working;
+// the type itself lives with the other stats types.
+export type { ChartDatum } from "@/lib/types/stats";
 
 function EmptyChart() {
   return (

@@ -15,7 +15,7 @@ import {
 import { setOrderStatus } from "@/lib/api/orders";
 import { formatDate } from "@/lib/formatters";
 import type { Order, OrderStatus } from "@/lib/types/order";
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { UserAvatar } from "@/components/shared/user-avatar";
 import { Button } from "@/components/ui/button";
 import {
   Select,
@@ -25,17 +25,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { OrderStatusBadge } from "@/components/shared/order-status-badge";
-
-function getInitials(name?: string) {
-  if (!name) return "?";
-  return name
-    .split(" ")
-    .map((part) => part[0])
-    .filter(Boolean)
-    .slice(0, 2)
-    .join("")
-    .toUpperCase();
-}
+import { EmptyState } from "@/components/shared/empty-state";
 
 export function CustomerOrdersList({ orders }: { orders: Order[] }) {
   const router = useRouter();
@@ -70,13 +60,11 @@ export function CustomerOrdersList({ orders }: { orders: Order[] }) {
 
   if (orders.length === 0) {
     return (
-      <div className="flex flex-col items-center gap-3 rounded-2xl border border-dashed py-16 text-center">
-        <ShoppingBag className="size-10 text-muted-foreground" />
-        <p className="font-heading text-lg font-semibold">No orders yet</p>
-        <p className="max-w-sm text-sm text-muted-foreground">
-          Customer orders for your items will show up here.
-        </p>
-      </div>
+      <EmptyState
+        Icon={ShoppingBag}
+        title="No orders yet"
+        description="Customer orders for your items will show up here."
+      />
     );
   }
 
@@ -149,17 +137,10 @@ export function CustomerOrdersList({ orders }: { orders: Order[] }) {
                   </div>
 
                   <div className="mt-2 flex items-center gap-2.5">
-                    <Avatar className="size-8">
-                      {order.customer?.image && (
-                        <AvatarImage
-                          src={order.customer.image}
-                          alt={order.customer.name ?? ""}
-                        />
-                      )}
-                      <AvatarFallback className="text-xs font-semibold">
-                        {getInitials(order.customer?.name)}
-                      </AvatarFallback>
-                    </Avatar>
+                    <UserAvatar
+                      image={order.customer?.image}
+                      name={order.customer?.name}
+                    />
                     <div className="min-w-0">
                       <p className="truncate text-sm font-medium">
                         {order.customer?.name || "Customer"}
