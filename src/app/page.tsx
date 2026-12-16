@@ -12,6 +12,7 @@ import {
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { getFeaturedMenuItems } from "@/lib/api/menu";
+import { getFavoriteIds } from "@/lib/api/favorites";
 import type { MenuItem } from "@/lib/types/menu";
 import {
   CategoriesSection,
@@ -28,13 +29,21 @@ const features = [
 
 async function FeaturedLoader() {
   let featuredItems: MenuItem[] = [];
+  let favoriteIds: string[] = [];
   try {
     const result = await getFeaturedMenuItems();
     if (Array.isArray(result)) featuredItems = result;
   } catch {
     featuredItems = [];
   }
-  return <FeaturedSection items={featuredItems} />;
+  try {
+    favoriteIds = await getFavoriteIds();
+  } catch {
+    favoriteIds = [];
+  }
+  return (
+    <FeaturedSection items={featuredItems} favoriteIds={favoriteIds} />
+  );
 }
 
 export default function HomePage() {

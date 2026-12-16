@@ -4,6 +4,7 @@ import { redirect } from "next/navigation";
 import { ChevronRight, Crown, MapPin, Store } from "lucide-react";
 import { getMenuItemById, getMenuItems } from "@/lib/api/menu";
 import { getOrders } from "@/lib/api/orders";
+import { getFavoriteIds } from "@/lib/api/favorites";
 import { getSession } from "@/lib/core/server";
 import type { MenuItem } from "@/lib/types/menu";
 import { Badge } from "@/components/ui/badge";
@@ -17,6 +18,7 @@ import {
 } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
 import { MenuItemCard } from "@/components/home/menu-item-card";
+import { FavoriteButton } from "@/components/shared/favorite-button";
 import { StarRating } from "@/components/shared/star-rating";
 import { cn } from "@/lib/utils";
 import { ItemGallery } from "./_components/item-gallery";
@@ -133,6 +135,17 @@ async function ItemDetailsContent({
     relatedItems = [];
   }
 
+  let favoriteIds: string[] = [];
+  if (role === "customer") {
+    try {
+      favoriteIds = await getFavoriteIds();
+    } catch (error) {
+      const digest = (error as { digest?: string })?.digest ?? "";
+      if (digest.startsWith("NEXT_REDIRECT")) throw error;
+      favoriteIds = [];
+    }
+  }
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
       <nav
@@ -187,13 +200,24 @@ async function ItemDetailsContent({
           <div className="lg:sticky lg:top-24">
             <Card className="border-primary/15 shadow-md">
               <CardContent className="p-6">
-                <div className="flex flex-wrap items-center gap-2">
-                  <Badge variant="secondary">{current.category}</Badge>
-                  {isPremium && (
-                    <Badge className="bg-amber-500 text-white hover:bg-amber-500">
-                      <Crown className="size-3.5" />
-                      Premium Vendor
-                    </Badge>
+                <div className="flex items-start justify-between gap-3">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Badge variant="secondary">{current.category}</Badge>
+                    {isPremium && (
+                      <Badge className="bg-amber-500 text-white hover:bg-amber-500">
+                        <Crown className="size-3.5" />
+                        Premium Vendor
+                      </Badge>
+                    )}
+                  </div>
+                  {role === "customer" && (
+                    <FavoriteButton
+                      itemId={current._id}
+                      itemName={current.itemName}
+                      isFavorite={favoriteIds.includes(current._id)}
+                      variant="button"
+                      className="h-9 shrink-0 rounded-lg px-3 text-xs"
+                    />
                   )}
                 </div>
 
@@ -314,7 +338,11 @@ async function ItemDetailsContent({
 
           <div className="mt-6 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
             {relatedItems.map((related) => (
-              <MenuItemCard key={related._id} item={related} />
+              <MenuItemCard
+                key={related._id}
+                item={related}
+                isFavorite={favoriteIds.includes(related._id)}
+              />
             ))}
           </div>
         </section>

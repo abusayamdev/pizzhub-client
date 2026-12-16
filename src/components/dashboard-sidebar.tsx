@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import {
   CreditCard,
+  Heart,
   LayoutDashboard,
   LogOut,
   Plus,
@@ -39,6 +40,7 @@ const linksByRole = {
   customer: [
     { label: "Overview", href: "/dashboard/customer", Icon: LayoutDashboard },
     { label: "My Orders", href: "/dashboard/customer/my-orders", Icon: ShoppingBag },
+    { label: "My Favorites", href: "/dashboard/customer/favorites", Icon: Heart },
   ],
   admin: [
     { label: "Overview", href: "/dashboard/admin", Icon: LayoutDashboard },

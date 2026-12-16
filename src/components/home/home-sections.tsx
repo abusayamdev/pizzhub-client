@@ -54,7 +54,13 @@ function SectionHeading({
   );
 }
 
-export function FeaturedSection({ items }: { items: MenuItem[] }) {
+export function FeaturedSection({
+  items,
+  favoriteIds = [],
+}: {
+  items: MenuItem[];
+  favoriteIds?: string[];
+}) {
   return (
     <section className="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-24">
       <Reveal>
@@ -80,7 +86,10 @@ export function FeaturedSection({ items }: { items: MenuItem[] }) {
         <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item, i) => (
             <Reveal key={item._id} delay={i * 0.08} className="h-full">
-              <MenuItemCard item={item} />
+              <MenuItemCard
+                item={item}
+                isFavorite={favoriteIds.includes(item._id)}
+              />
             </Reveal>
           ))}
         </div>

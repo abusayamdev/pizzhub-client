@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { UtensilsCrossed } from "lucide-react";
 import { getMenuItems } from "@/lib/api/menu";
+import { getFavoriteIds } from "@/lib/api/favorites";
 import type { MenuItem } from "@/lib/types/menu";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
@@ -56,6 +57,13 @@ export default async function BrowseMenuPage({
     (a, b) => a.localeCompare(b)
   );
 
+  let favoriteIds: string[] = [];
+  try {
+    favoriteIds = await getFavoriteIds();
+  } catch {
+    favoriteIds = [];
+  }
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8">
       <p className="text-sm font-bold uppercase tracking-widest text-primary">
@@ -100,7 +108,11 @@ export default async function BrowseMenuPage({
       ) : (
         <div className="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {items.map((item) => (
-            <MenuItemCard key={item._id} item={item} />
+            <MenuItemCard
+              key={item._id}
+              item={item}
+              isFavorite={favoriteIds.includes(item._id)}
+            />
           ))}
         </div>
       )}

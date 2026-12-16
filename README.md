@@ -18,6 +18,7 @@ monitor subscription transactions.
 - Menu cards and item pages show star ratings and review counts
 - Rich item details page: photo gallery, vendor info, reviews and more items from the same vendor
 - Rate an item after its order is accepted, with a comment and optional food photos
+- Save favorites with the heart button on menu cards or item pages, then view them in **My Favorites**
 - Place orders with delivery date, address and a special-instructions message
 - Track order status (pending → accepted / rejected / cancelled) with a timeline
 - Cancel pending orders from My Orders
