@@ -12,6 +12,7 @@ import {
   Loader2,
   MapPin,
   ShoppingBag,
+  Star,
   Store,
   UtensilsCrossed,
   X,
@@ -223,6 +224,21 @@ export function MyOrdersList({ orders }: { orders: Order[] }) {
                           <Loader2 className="size-3.5 animate-spin" />
                         )}
                         Cancel Order
+                      </Button>
+                    )}
+
+                    {order.status === "accepted" && (
+                      <Button
+                        type="button"
+                        size="sm"
+                        variant="outline"
+                        onClick={() =>
+                          router.push(`/menu/${order.itemId}#reviews`)
+                        }
+                        className="rounded-lg"
+                      >
+                        <Star className="size-3.5 fill-amber-500 text-amber-500" />
+                        Rate item
                       </Button>
                     )}
                   </div>

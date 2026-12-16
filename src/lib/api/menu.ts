@@ -4,6 +4,7 @@ import type {
   MenuItem,
   MenuItemFormData,
   MenuItemStatus,
+  ReviewFormData,
 } from "@/lib/types/menu";
 
 // On Vercel always use the deployed API. A stale localhost value in
@@ -27,6 +28,20 @@ export const getFeaturedMenuItems = async (): Promise<MenuItem[]> => {
 
 export const getMenuItemById = async (id: string): Promise<MenuItem> => {
   const res = await fetch(`${BASE_URL}/menu-items/${id}`);
+  return res.json();
+};
+
+// customer apis
+
+export const submitMenuItemReview = async (
+  itemId: string,
+  data: ReviewFormData
+) => {
+  const res = await protectedMutation(
+    `${BASE_URL}/menu-items/${itemId}/reviews`,
+    "POST",
+    data
+  );
   return res.json();
 };
 

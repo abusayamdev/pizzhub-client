@@ -4,6 +4,7 @@ import { MapPin, Store } from "lucide-react";
 import type { MenuItem } from "@/lib/types/menu";
 import { Badge } from "@/components/ui/badge";
 import { buttonVariants } from "@/components/ui/button";
+import { StarRating } from "@/components/shared/star-rating";
 import { cn } from "@/lib/utils";
 
 export function MenuItemCard({ item }: { item: MenuItem }) {
@@ -16,6 +17,8 @@ export function MenuItemCard({ item }: { item: MenuItem }) {
     expiresAt !== null &&
     expiresAt > new Date();
   const vendorName = item.vendor?.businessName || item.vendor?.name;
+  const ratingCount = item.ratingCount ?? 0;
+  const ratingAvg = item.ratingAvg ?? 0;
 
   return (
     <article className="flex h-full flex-col overflow-hidden rounded-2xl border bg-card shadow-sm transition-shadow hover:shadow-md">
@@ -45,6 +48,24 @@ export function MenuItemCard({ item }: { item: MenuItem }) {
         <h3 className="truncate font-heading text-lg font-semibold">
           {item.itemName}
         </h3>
+
+        <div className="mt-1.5 flex min-h-5 items-center gap-1.5 text-sm">
+          {ratingCount > 0 ? (
+            <>
+              <StarRating rating={ratingAvg} size="sm" />
+              <span className="font-semibold text-foreground">
+                {ratingAvg.toFixed(1)}
+              </span>
+              <span className="text-xs text-muted-foreground">
+                ({ratingCount})
+              </span>
+            </>
+          ) : (
+            <span className="text-xs font-medium text-muted-foreground">
+              No ratings yet
+            </span>
+          )}
+        </div>
 
         <p className="mt-2 flex items-center gap-1.5 text-sm text-muted-foreground">
           <MapPin className="size-3.5 shrink-0 text-primary" />

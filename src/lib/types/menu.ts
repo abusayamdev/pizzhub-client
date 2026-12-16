@@ -26,6 +26,18 @@ export type VendorSummary = {
   subscriptionExpiresAt?: string | null;
 };
 
+export type MenuReview = {
+  _id: string;
+  customerId: string;
+  name?: string;
+  image?: string | null;
+  rating: number;
+  comment?: string;
+  photos?: string[];
+  createdAt?: string;
+  updatedAt?: string;
+};
+
 export type MenuItem = {
   _id: string;
   vendorId: string;
@@ -36,8 +48,17 @@ export type MenuItem = {
   location: string;
   images: string[];
   status: MenuItemStatus;
+  ratingAvg?: number;
+  ratingCount?: number;
+  reviews?: MenuReview[];
   createdAt?: string;
   vendor?: VendorSummary | null;
+};
+
+export type ReviewFormData = {
+  rating: number;
+  comment?: string;
+  photos?: string[];
 };
 
 export type MenuItemFormData = {

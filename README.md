@@ -15,7 +15,9 @@ monitor subscription transactions.
 ### Customers
 
 - Browse, search, filter (category / location) and sort menu items by price
-- Item details page with photo gallery and vendor info
+- Menu cards and item pages show star ratings and review counts
+- Rich item details page: photo gallery, vendor info, reviews and more items from the same vendor
+- Rate an item after its order is accepted, with a comment and optional food photos
 - Place orders with delivery date, address and a special-instructions message
 - Track order status (pending → accepted / rejected / cancelled) with a timeline
 - Cancel pending orders from My Orders
