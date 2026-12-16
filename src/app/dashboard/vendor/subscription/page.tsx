@@ -11,7 +11,7 @@ import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { UpgradeButton } from "./_components/upgrade-button";
 
 const freeFeatures = [
-  "Up to 3 menu item posts",
+  "Up to 3 active menu items",
   "Basic vendor dashboard",
   "Order management",
 ];
@@ -141,7 +141,7 @@ async function VendorSubscriptionContent({
             </div>
             <p className="text-sm text-muted-foreground">
               {activeItems !== null
-                ? `${activeItems} of 3 published items used`
+                ? `${activeItems} of 3 active items used`
                 : "For vendors getting started"}
             </p>
           </CardHeader>

@@ -1,6 +1,7 @@
 import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { auth } from "@/lib/auth";
+import { signAccessToken } from "@/lib/core/jwt";
 
 // Server-side session helpers used by dashboard layouts (requireRole)
 // and by lib/api modules when calling the protected Express APIs.
@@ -20,12 +21,21 @@ export const getSession = async () => {
   }
 };
 
+// Signs a short-lived JWT for the signed-in user. The Express API
+// verifies this token instead of reading Better Auth's session collection.
 export const getToken = async () => {
   const session = await getSession();
-  if (!session || !session.session?.token) {
+  if (!session || !session.user?.id) {
     redirect("/unauthorized");
   }
-  return session.session.token;
+  if (!process.env.JWT_SECRET) {
+    console.error("JWT_SECRET is not set; cannot sign API access token.");
+    redirect("/unauthorized");
+  }
+  return signAccessToken({
+    id: session.user.id,
+    role: session.user.role as string | undefined,
+  });
 };
 
 export const authFetch = async (api: string) => {

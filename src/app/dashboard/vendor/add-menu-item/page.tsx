@@ -38,7 +38,7 @@ async function AddMenuItemContent() {
       stats?.subscriptionPlan === "premium" &&
       expiresAt !== null &&
       expiresAt > new Date();
-    if (!isPremium && (stats?.totalMenuItems ?? 0) >= 3) {
+    if (!isPremium && (stats?.activeMenuItems ?? 0) >= 3) {
       redirect("/dashboard/vendor/subscription");
     }
   } catch (error) {

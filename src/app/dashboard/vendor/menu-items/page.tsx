@@ -36,7 +36,8 @@ async function MyMenuItemsContent() {
     const digest = (error as { digest?: string })?.digest ?? "";
     if (digest.startsWith("NEXT_REDIRECT")) throw error;
   }
-  const canAdd = isPremium || items.length < 3;
+  const activeCount = items.filter((item) => item.status === "approved").length;
+  const canAdd = isPremium || activeCount < 3;
 
   return (
     <div>

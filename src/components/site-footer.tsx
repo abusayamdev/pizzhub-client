@@ -5,12 +5,26 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Mail, MapPin, Phone, Pizza } from "lucide-react";
 
-// Latest lucide-react removed brand icons, so socials are text pills.
+// Latest lucide-react removed brand icons, so socials use text pills
+// while X shows its current logo.
 const socialLinks = [
   { label: "Facebook", href: "https://facebook.com" },
   { label: "Instagram", href: "https://instagram.com" },
   { label: "X", href: "https://x.com" },
 ];
+
+function XLogo({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      aria-hidden="true"
+      className={className}
+    >
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
 
 const quickLinks = [
   { label: "Home", href: "/" },
@@ -54,9 +68,14 @@ function SiteFooterInner() {
                 href={social.href}
                 target="_blank"
                 rel="noreferrer"
-                className="rounded-full border border-white/20 px-3 py-1.5 text-xs font-medium transition-colors hover:border-primary hover:bg-primary"
+                aria-label={social.label}
+                className="inline-flex items-center justify-center rounded-full border border-white/20 px-3 py-1.5 text-xs font-medium transition-colors hover:border-primary hover:bg-primary"
               >
-                {social.label}
+                {social.label === "X" ? (
+                  <XLogo className="size-3.5" />
+                ) : (
+                  social.label
+                )}
               </a>
             ))}
           </div>
