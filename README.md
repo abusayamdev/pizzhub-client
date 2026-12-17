@@ -5,7 +5,7 @@ shops and order from their menus, vendors (restaurants) publish menu items
 and manage incoming orders, and admins manage users, review menu items and
 monitor subscription transactions.
 
-**Live site:** https://pizzahub-sage.vercel.app
+**Live site:** https://pizzhub-client.vercel.app/
 **Client repository:** https://github.com/abusayamdev/pizzhub-client
 **Server repository:** https://github.com/abusayamdev/pizzahub-server-main
 **Server API:** https://pizzahub-server-main.vercel.app
